@@ -14,13 +14,14 @@
     hours: { open: '09:00', close: '22:30', tz: 'Asia/Damascus' },
     kitchens: {
       1: { title: 'فرن ايليت', text: 'مناقيش وبيتزا طازجة تُخبز أمامك بعجينة اليوم.', img: 'assets/img/menu/50.webp' },
-      3: { title: 'المطبخ الحلبي', text: 'كبب ووجبات حلبية أصيلة بإشراف الشيف دلال الحناوي.', img: 'assets/img/hero/main.webp' },
-      37: { title: 'ايليت الغربي', text: 'بطاطا وساندويشات ووجبات — زنجر، كريسبي، فاهيتا، اسكالوب والمزيد.', img: null },
-      40: { title: 'الصحون الفرنسية', text: 'صحون ضيافة مشكّلة من مطبخ الشيف دلال الحناوي — مثالية للمناسبات والعزائم.', img: null },
+      3: { title: 'المطبخ الشرقي', text: 'كبب ووجبات حلبية أصيلة بنَفَس البيت الحلبي.', img: 'assets/img/hero/main.webp' },
+      37: { title: 'المطبخ الغربي', text: 'بطاطا وساندويشات ووجبات — زنجر، كريسبي، فاهيتا، اسكالوب والمزيد.', img: 'assets/img/menu/3726.webp' },
+      40: { title: 'الصحون الفرنسية', text: 'صحون ضيافة مشكّلة — مثالية للمناسبات والعزائم.', img: null },
     },
     // صور الواجهة المتحركة — item = رقم الصنف (يفتح تفاصيله عند الضغط على الاسم)
-    kitchenOrder: [3, 1, 37, 40], // ترتيب المطابخ في الموقع
-    defaultCat: 1,               // القسم المفتوح أول ما تفتح القائمة
+    kitchenOrder: [3, 37, 40, 1], // ترتيب المطابخ في الموقع
+    defaultCat: 3,                // القسم المفتوح أول ما تفتح القائمة
+    chef: { name: 'الشيف دلال الحناوي', kitchens: [3, 37, 40] }, // المطابخ يلي بإشراف الشيف
     heroInterval: 6000,
     heroSlides: [
       { img: 'assets/img/hero/main.webp', item: 106 },
@@ -41,7 +42,9 @@
 
   const MENU = window.MENU || [];
   const BADGES = { chef: 'assets/img/brand/chef-badge.webp', elite: 'assets/img/brand/logo.webp' };
-  const CAT_ICONS = { 1: 'assets/img/brand/logo.webp', 3: 'assets/img/brand/aleppo.webp', 40: 'assets/img/brand/aleppo.webp' };
+  const CAT_ICONS = { 1: 'assets/img/brand/logo.webp', 3: 'assets/img/brand/aleppo.webp', 37: 'assets/img/brand/aleppo.webp', 40: 'assets/img/brand/aleppo.webp' };
+  const isChef = (catId) => CONFIG.chef.kitchens.includes(catId);
+  const CHEF_BADGE = 'assets/img/brand/aleppo.webp';
 
   /* ─── helpers ─── */
   const $ = (s, el = document) => el.querySelector(s);
@@ -84,7 +87,7 @@
     if (!it.img && it.contents && !thumb) return platter(it);
     if (it.img) return `<img src="${it.img}" alt="${esc(it.name)}" width="800" height="600" ${lazy ? 'loading="lazy" decoding="async"' : ''} class="${cls}">`;
     if (it.icon) {
-      return `<div class="dish-ph dish-ph-${it.icon}" role="img" aria-label="${esc(it.name)}">${icon('i-' + it.icon)}${thumb ? '' : '<span>ايليت الغربي</span>'}</div>`;
+      return `<div class="dish-ph dish-ph-${it.icon}" role="img" aria-label="${esc(it.name)}">${icon('i-' + it.icon)}${thumb ? '' : '<span>المطبخ الغربي</span>'}</div>`;
     }
     const b = it.badge === 'elite' ? 'elite' : 'chef';
     return `<div class="ph ${b}"><img src="${BADGES[b]}" alt="${esc(it.name)}" width="300" height="300" loading="lazy"></div>`;
@@ -247,7 +250,10 @@
             return `
         <button type="button" class="kitchen-card reveal ${soon ? 'is-soon' : ''}" ${soon ? 'aria-disabled="true"' : `data-goto-cat="${c.id}"`}>
           ${k.img ? `<img src="${k.img}" alt="" loading="lazy" decoding="async" width="800" height="600">` : '<span class="k-fallback" aria-hidden="true"></span>'}
-          <span class="k-count">${soon ? 'قريباً' : `${n} صنف`}</span>
+          <span class="k-top">
+            <span class="k-count">${soon ? 'قريباً' : `${n} صنف`}</span>
+            ${isChef(c.id) ? `<span class="k-chef"><img src="${CHEF_BADGE}" alt="" width="22" height="22">${esc(CONFIG.chef.name)}</span>` : ''}
+          </span>
           <h3>${esc(k.title)}</h3>
           <p>${esc(k.text)}</p>
           ${soon ? '' : `<span class="k-link">تصفّح الأصناف ${icon('i-chev')}</span>`}
@@ -346,7 +352,13 @@
     visibleList = subs.flatMap((s) => s.items.map((it) => byId.get(it.id)));
     meta.textContent = `${visibleList.length} صنف`;
     let idx = 0;
-    grid.innerHTML = subs.map((s) => `
+    const k = CONFIG.kitchens[cat.id];
+    const strip = isChef(cat.id) ? `
+      <div class="chef-strip">
+        <img src="${CHEF_BADGE}" alt="" width="56" height="56" loading="lazy">
+        <div><b>بإشراف ${esc(CONFIG.chef.name)}</b><span>${esc(k ? k.text : '')}</span></div>
+      </div>` : '';
+    grid.innerHTML = strip + subs.map((s) => `
       <section class="menu-group">
         ${s.name ? `<h3 class="group-title">${esc(s.name)} <small>${s.items.length}</small></h3>` : ''}
         <div class="grid">${s.items.map((it) => cardHTML(byId.get(it.id), idx++)).join('')}</div>
@@ -446,6 +458,7 @@
       </div>
       <div class="item-content">
         <h2 id="itemTitle">${esc(it.name)}</h2>
+        ${isChef(it.catId) ? `<p class="chef-line"><img src="${CHEF_BADGE}" alt="" width="24" height="24">من مطبخ ${esc(CONFIG.chef.name)}</p>` : ''}
         ${it.desc && it.desc !== it.name ? `<p class="item-desc">${esc(it.desc)}</p>` : ''}
         ${it.includes ? `<p class="item-includes">${icon('i-check')} المكونات: ${esc(it.includes)}</p>` : ''}
         ${it.contents ? `

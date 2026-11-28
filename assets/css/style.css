@@ -252,10 +252,18 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   border: 1px solid var(--line); text-align: start; background: var(--surface); color: var(--text);
   transition: transform .35s var(--ease), border-color .3s, box-shadow .35s;
 }
-.kitchen-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .7s var(--ease); }
+.kitchen-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .7s var(--ease); }
 .kitchen-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(10, 8, 7, .96) 10%, rgba(10, 8, 7, .55) 55%, rgba(10, 8, 7, .1) 100%); }
 .kitchen-card:hover { transform: translateY(-4px); border-color: rgba(217, 173, 98, .4); box-shadow: var(--shadow); }
-.kitchen-card:hover img { transform: scale(1.06); }
+.kitchen-card:hover > img { transform: scale(1.06); }
+.kitchen-card .k-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: auto; width: 100%; }
+.kitchen-card .k-top .k-count { margin-bottom: 0; }
+.kitchen-card .k-chef {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 999px;
+  background: rgba(10, 8, 7, .6); border: 1px solid rgba(217, 173, 98, .45); color: var(--gold-2);
+  font-size: .72rem; font-weight: 700; backdrop-filter: blur(8px); white-space: nowrap;
+}
+.kitchen-card .k-chef img { width: 22px; height: 22px; border-radius: 50%; }
 .kitchen-card .k-count { align-self: flex-start; font-size: .78rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: rgba(0, 0, 0, .45); border: 1px solid rgba(255, 255, 255, .15); backdrop-filter: blur(8px); margin-bottom: auto; }
 .kitchen-card h3 { font-family: var(--f-display); font-size: 1.5rem; margin-bottom: 6px; }
 .kitchen-card p { color: var(--text-2); font-size: .92rem; margin-bottom: 14px; }
@@ -264,6 +272,32 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .kitchen-card.is-soon .k-count { background: var(--gold-soft); color: var(--gold-2); border-color: rgba(217, 173, 98, .35); }
 .kitchen-card.is-soon:hover { transform: none; box-shadow: none; }
 .kitchen-card .k-fallback { position: absolute; inset: 0; z-index: -2; background: radial-gradient(circle at 70% 30%, rgba(227, 38, 47, .35), transparent 55%), radial-gradient(circle at 20% 80%, rgba(217, 173, 98, .25), transparent 50%), var(--surface-2); }
+
+/* chef feature (kitchens section) */
+.chef-feature {
+  display: flex; align-items: center; gap: 24px; margin-bottom: 24px; padding: 22px 26px;
+  border-radius: var(--r-xl); border: 1px solid rgba(217, 173, 98, .3);
+  background: radial-gradient(circle at 85% 50%, rgba(217, 173, 98, .16), transparent 55%), linear-gradient(135deg, #1f1810, #120e0a);
+}
+.chef-feature-badge { width: 110px; height: 110px; border-radius: 50%; flex: none; box-shadow: 0 0 0 3px rgba(217, 173, 98, .35), 0 14px 30px rgba(0, 0, 0, .5); }
+.chef-feature-text .kicker { margin-bottom: 2px; }
+.chef-feature-text h3 { font-family: var(--f-display); font-size: clamp(1.5rem, 3.5vw, 2rem); color: var(--gold-2); margin-bottom: 6px; }
+.chef-feature-text p:last-child { color: var(--text-2); max-width: 640px; }
+.chef-feature-text b { color: var(--text); }
+@media (max-width: 560px) {
+  .chef-feature { flex-direction: column; text-align: center; padding: 22px 18px; }
+  .chef-feature-text .kicker::after { display: inline-block; }
+}
+.chef-strip {
+  display: flex; align-items: center; gap: 14px; margin: 14px 0 6px; padding: 12px 16px;
+  border-radius: var(--r-lg); border: 1px solid rgba(217, 173, 98, .28);
+  background: linear-gradient(135deg, rgba(217, 173, 98, .12), rgba(217, 173, 98, .03));
+}
+.chef-strip img { width: 52px; height: 52px; border-radius: 50%; flex: none; }
+.chef-strip b { display: block; color: var(--gold-2); font-family: var(--f-display); font-size: 1.1rem; }
+.chef-strip span { color: var(--text-2); font-size: .88rem; }
+.chef-line { display: inline-flex; align-items: center; gap: 8px; color: var(--gold-2); font-weight: 600; font-size: .9rem; margin-top: -8px; }
+.chef-line img { width: 24px; height: 24px; border-radius: 50%; }
 
 /* ─── menu ─── */
 .menu { background: var(--bg-2); }
