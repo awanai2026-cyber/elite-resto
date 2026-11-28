@@ -142,6 +142,30 @@
     $('#year').textContent = new Date().getFullYear();
   }
 
+  /* ─── day / night theme ─── */
+  function initTheme() {
+    const root = document.documentElement;
+    const btn = $('#themeToggle');
+    const meta = $('meta[name="theme-color"]');
+    const mq = matchMedia('(prefers-color-scheme: light)');
+    const saved = () => { try { return localStorage.getItem('elite-theme'); } catch { return null; } };
+    const effective = () => root.dataset.theme || (mq.matches ? 'light' : 'dark');
+    const paint = () => {
+      const light = effective() === 'light';
+      root.classList.toggle('is-light', light);
+      btn.setAttribute('aria-label', light ? 'الوضع الليلي' : 'الوضع النهاري');
+      if (meta) meta.setAttribute('content', light ? '#faf7f2' : '#0d0b0a');
+    };
+    btn.addEventListener('click', () => {
+      const next = effective() === 'light' ? 'dark' : 'light';
+      root.dataset.theme = next;
+      try { localStorage.setItem('elite-theme', next); } catch { /* ignore */ }
+      paint();
+    });
+    mq.addEventListener('change', () => { if (!saved()) paint(); });
+    paint();
+  }
+
   /* ─── open / closed status (Damascus time) ─── */
   function initOpenStatus() {
     const el = $('#openStatus');
@@ -756,6 +780,7 @@
 
   /* ─── boot ─── */
   initHeader();
+  initTheme();
   initOpenStatus();
   initHero();
   renderKitchens();
