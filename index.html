@@ -9,14 +9,14 @@
   <meta property="og:type" content="restaurant">
   <meta property="og:title" content="مطعم Elite | الذوق الفاخر">
   <meta property="og:description" content="أشهى الأطباق بأرقى المذاقات — اطلب الآن عبر واتساب">
-  <meta property="og:image" content="assets/img/brand/hero.webp">
+  <meta property="og:image" content="assets/img/hero/main.webp">
   <link rel="icon" type="image/png" href="assets/img/brand/logo.png">
   <link rel="apple-touch-icon" href="assets/img/brand/logo.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/brand/hero.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/hero/main.webp" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/style.css">
 
   <script type="application/ld+json">
@@ -24,7 +24,7 @@
     "@context": "https://schema.org",
     "@type": "Restaurant",
     "name": "مطعم Elite",
-    "image": "assets/img/brand/hero.webp",
+    "image": "assets/img/hero/main.webp",
     "telephone": "+963112144480",
     "servesCuisine": ["حلبي", "معجنات", "بيتزا"],
     "priceRange": "$$",
@@ -65,6 +65,8 @@
     <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
     <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c4 0 7-2.8 7-7 0-4.5-4-7.5-5-11-3 2-4 5-3.5 7.5C9.5 9.5 8.5 8 8.3 6.5 6.4 8.3 5 10.8 5 14c0 4.2 3 7 7 7Z"/></symbol>
     <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5V20h16V9.5M4 9.5c0 1.4 1.1 2.5 2.7 2.5S9.3 10.9 9.3 9.5c0 1.4 1.2 2.5 2.7 2.5s2.7-1.1 2.7-2.5c0 1.4 1.1 2.5 2.6 2.5S20 10.9 20 9.5M10 20v-5h4v5"/></symbol>
@@ -111,7 +113,9 @@
 
   <!-- ═══ HERO ═══ -->
   <section class="hero" aria-labelledby="heroTitle">
-    <img class="hero-bg" src="assets/img/brand/hero.webp" alt="" width="1200" height="800" fetchpriority="high">
+    <div class="hero-slides" id="heroSlides" aria-hidden="true">
+      <img class="hero-slide is-active" src="assets/img/hero/main.webp" alt="" width="1200" height="800" fetchpriority="high">
+    </div>
     <div class="hero-shade" aria-hidden="true"></div>
 
     <div class="container hero-content">
@@ -140,7 +144,17 @@
       </ul>
     </div>
 
-    <a href="#kitchens" class="scroll-cue" aria-label="انتقل للأسفل"><span></span></a>
+    <div class="hero-controls container" id="heroControls" hidden>
+      <button type="button" class="hero-caption" id="heroCaption">
+        <span class="hero-caption-k" id="heroCaptionKitchen"></span>
+        <span class="hero-caption-n" id="heroCaptionName"></span>
+        <svg class="ic"><use href="#i-chev"/></svg>
+      </button>
+      <div class="hero-dots" id="heroDots" role="group" aria-label="صور الأطباق"></div>
+      <button type="button" class="hero-pause" id="heroPause" aria-label="إيقاف عرض الصور" aria-pressed="false">
+        <svg class="ic"><use href="#i-pause"/></svg>
+      </button>
+    </div>
   </section>
 
   <!-- ═══ KITCHENS ═══ -->

@@ -14,10 +14,20 @@
     hours: { open: '09:00', close: '22:30', tz: 'Asia/Damascus' },
     kitchens: {
       1: { title: 'فرن ايليت', text: 'مناقيش وبيتزا طازجة تُخبز أمامك بعجينة اليوم.', img: 'assets/img/menu/50.webp' },
-      3: { title: 'المطبخ الحلبي', text: 'كبب ووجبات حلبية أصيلة بإشراف الشيف دلال الحناوي.', img: 'assets/img/brand/hero.webp' },
+      3: { title: 'المطبخ الحلبي', text: 'كبب ووجبات حلبية أصيلة بإشراف الشيف دلال الحناوي.', img: 'assets/img/hero/main.webp' },
       37: { title: 'ايليت الغربي', text: 'أطباق غربية بلمسة ايليت — نحضّرها لكم بعناية.', img: null },
       40: { title: 'أطباق فرنسية', text: 'أطباق فرنسية كلاسيكية بلمسة ايليت — قريباً على قائمتنا.', img: null },
     },
+    // صور الواجهة المتحركة — item = رقم الصنف (يفتح تفاصيله عند الضغط على الاسم)
+    heroInterval: 6000,
+    heroSlides: [
+      { img: 'assets/img/hero/main.webp', item: 106 },
+      { img: 'assets/img/hero/51.webp', item: 51 },
+      { img: 'assets/img/hero/80.webp', item: 80 },
+      { img: 'assets/img/hero/69.webp', item: 69 },
+      { img: 'assets/img/hero/98.webp', item: 98 },
+      { img: 'assets/img/hero/105.webp', item: 105 },
+    ],
     reviews: [
       { name: 'سهى', rating: 3, text: 'الاكل طيب و السعر جيد بس بدنا خصومات لموظفين', when: 'منذ 5 أشهر' },
       { name: 'فلاي شام', rating: 5, text: 'في تحسن كثير كبير بالتوفيق', when: 'منذ 5 أشهر' },
@@ -116,6 +126,94 @@
       el.classList.toggle('is-closed', !open);
       el.hidden = false;
     } catch { /* ignore */ }
+  }
+
+  /* ─── hero slideshow ─── */
+  function initHero() {
+    const slides = CONFIG.heroSlides.filter((s) => s.img);
+    const wrap = $('#heroSlides');
+    if (!wrap || slides.length < 2) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const imgs = [wrap.querySelector('img')];
+    const pending = new Map(); // index -> src not yet loaded
+    slides.slice(1).forEach((s, k) => {
+      const im = new Image();
+      im.className = 'hero-slide';
+      im.alt = '';
+      im.decoding = 'async';
+      wrap.appendChild(im);
+      imgs.push(im);
+      pending.set(k + 1, s.img);
+    });
+    const load = (i) => {
+      const src = pending.get(i);
+      if (!src) return;
+      imgs[i].src = src;
+      pending.set(i, '');
+    };
+
+    const dots = $('#heroDots');
+    dots.innerHTML = slides.map((s, i) => {
+      const it = byId.get(s.item);
+      return `<button type="button" data-slide="${i}" aria-label="صورة ${i + 1}${it ? ': ' + esc(it.name) : ''}"></button>`;
+    }).join('');
+    const cap = $('#heroCaption');
+    const pauseBtn = $('#heroPause');
+    $('#heroControls').hidden = false;
+
+    let idx = 0;
+    let timer = null;
+    let paused = reduced;
+
+    function show(i) {
+      idx = (i + slides.length) % slides.length;
+      load(idx);
+      load((idx + 1) % slides.length); // preload next
+      imgs.forEach((im, j) => im.classList.toggle('is-active', j === idx));
+      $$('button', dots).forEach((b, j) => b.setAttribute('aria-current', String(j === idx)));
+      const it = byId.get(slides[idx].item);
+      cap.hidden = !it;
+      if (it) {
+        const k = CONFIG.kitchens[it.catId];
+        $('#heroCaptionKitchen').textContent = k ? k.title : it.catName;
+        $('#heroCaptionName').textContent = it.name;
+        cap.setAttribute('aria-label', `عرض تفاصيل ${it.name}`);
+        cap.style.animation = 'none'; void cap.offsetWidth; cap.style.animation = '';
+      }
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (!paused && !document.hidden) timer = setTimeout(() => { show(idx + 1); schedule(); }, CONFIG.heroInterval);
+    }
+    function setPaused(p) {
+      paused = p;
+      pauseBtn.setAttribute('aria-pressed', String(p));
+      pauseBtn.setAttribute('aria-label', p ? 'تشغيل عرض الصور' : 'إيقاف عرض الصور');
+      pauseBtn.querySelector('use').setAttribute('href', p ? '#i-play' : '#i-pause');
+      schedule();
+    }
+
+    dots.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-slide]');
+      if (b) { show(+b.dataset.slide); schedule(); }
+    });
+    pauseBtn.addEventListener('click', () => setPaused(!paused));
+    cap.addEventListener('click', () => { const it = byId.get(slides[idx].item); if (it) openItem(it.id); });
+    document.addEventListener('visibilitychange', schedule);
+
+    // swipe on touch screens (RTL: swipe right = next)
+    let sx = null;
+    const hero = $('.hero');
+    hero.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    hero.addEventListener('touchend', (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      sx = null;
+      if (Math.abs(dx) > 50) { show(idx + (dx > 0 ? 1 : -1)); schedule(); }
+    }, { passive: true });
+
+    show(0);
+    setPaused(paused);
   }
 
   /* ─── kitchens ─── */
@@ -577,6 +675,7 @@
   /* ─── boot ─── */
   initHeader();
   initOpenStatus();
+  initHero();
   renderKitchens();
   initMenu();
   initDialogs();
