@@ -454,6 +454,18 @@ body.dialog-open { overflow: hidden; }
 .item-content h2 { font-family: var(--f-display); font-size: 1.6rem; }
 .item-desc { color: var(--text-2); white-space: pre-line; font-size: .95rem; }
 .item-includes { display: inline-flex; align-items: center; gap: 8px; font-size: .88rem; color: var(--gold-2); background: var(--gold-soft); border: 1px solid rgba(217, 173, 98, .25); padding: 6px 12px; border-radius: 999px; justify-self: start; }
+.fit-top { object-position: center top !important; }
+.kitchen-card img.fit-top { filter: brightness(.6) saturate(.9); }
+.contents-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; counter-reset: c; }
+.contents-list li {
+  counter-increment: c; display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--line);
+}
+.contents-list li::before { content: counter(c); width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--gold-soft); color: var(--gold-2); font-size: .75rem; font-weight: 700; }
+.contents-list span { flex: 1; }
+.contents-list b { color: var(--gold-2); font-weight: 700; white-space: nowrap; }
+.poster-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; min-height: 44px; color: var(--gold-2); font-weight: 600; font-size: .9rem; text-decoration: underline; text-underline-offset: 4px; }
+.poster-link:hover { color: #fff; }
 .field-label { display: block; font-weight: 700; font-size: .88rem; color: var(--text-2); margin-bottom: 8px; }
 .size-list { display: grid; gap: 8px; }
 .size-opt { position: relative; }
@@ -481,7 +493,8 @@ textarea:focus, input[type="text"]:focus { outline: none; border-color: var(--go
 .qty button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; color: var(--text); display: grid; place-items: center; }
 .qty button:hover { background: rgba(255, 255, 255, .08); }
 .qty output { min-width: 26px; text-align: center; font-weight: 700; }
-.item-actions .btn { flex: 1; min-height: 50px; }
+.item-actions .btn { flex: 1; min-width: 0; min-height: 50px; padding-inline: 16px; }
+@media (max-width: 420px) { .hide-sm { display: none; } }
 
 /* drawer */
 .drawer {

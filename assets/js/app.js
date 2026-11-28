@@ -16,7 +16,7 @@
       1: { title: 'فرن ايليت', text: 'مناقيش وبيتزا طازجة تُخبز أمامك بعجينة اليوم.', img: 'assets/img/menu/50.webp' },
       3: { title: 'المطبخ الحلبي', text: 'كبب ووجبات حلبية أصيلة بإشراف الشيف دلال الحناوي.', img: 'assets/img/hero/main.webp' },
       37: { title: 'ايليت الغربي', text: 'أطباق غربية بلمسة ايليت — نحضّرها لكم بعناية.', img: null },
-      40: { title: 'أطباق فرنسية', text: 'أطباق فرنسية كلاسيكية بلمسة ايليت — قريباً على قائمتنا.', img: null },
+      40: { title: 'الصحون الفرنسية', text: 'صحون ضيافة مشكّلة من مطبخ الشيف دلال الحناوي — مثالية للمناسبات والعزائم.', img: 'assets/img/menu/french-4.webp', fit: 'top' },
     },
     // صور الواجهة المتحركة — item = رقم الصنف (يفتح تفاصيله عند الضغط على الاسم)
     heroInterval: 6000,
@@ -39,7 +39,7 @@
 
   const MENU = window.MENU || [];
   const BADGES = { chef: 'assets/img/brand/chef-badge.webp', elite: 'assets/img/brand/logo.webp' };
-  const CAT_ICONS = { 1: 'assets/img/brand/logo.webp', 3: 'assets/img/brand/aleppo.webp' };
+  const CAT_ICONS = { 1: 'assets/img/brand/logo.webp', 3: 'assets/img/brand/aleppo.webp', 40: 'assets/img/brand/aleppo.webp' };
 
   /* ─── helpers ─── */
   const $ = (s, el = document) => el.querySelector(s);
@@ -63,7 +63,7 @@
   const minPrice = (it) => (it.sizes.length ? Math.min(...it.sizes.map((s) => s.price)) : it.price);
 
   function media(it, { lazy = true, cls = '' } = {}) {
-    if (it.img) return `<img src="${it.img}" alt="${esc(it.name)}" width="800" height="600" ${lazy ? 'loading="lazy" decoding="async"' : ''} class="${cls}">`;
+    if (it.img) return `<img src="${it.img}" alt="${esc(it.name)}" width="800" height="600" ${lazy ? 'loading="lazy" decoding="async"' : ''} class="${cls}${it.fit === 'top' ? ' fit-top' : ''}">`;
     const b = it.badge === 'elite' ? 'elite' : 'chef';
     return `<div class="ph ${b}"><img src="${BADGES[b]}" alt="${esc(it.name)}" width="300" height="300" loading="lazy"></div>`;
   }
@@ -224,7 +224,7 @@
       const soon = n === 0;
             return `
         <button type="button" class="kitchen-card reveal ${soon ? 'is-soon' : ''}" ${soon ? 'aria-disabled="true"' : `data-goto-cat="${c.id}"`}>
-          ${k.img ? `<img src="${k.img}" alt="" loading="lazy" decoding="async" width="800" height="600">` : '<span class="k-fallback" aria-hidden="true"></span>'}
+          ${k.img ? `<img src="${k.img}" alt="" loading="lazy" decoding="async" width="800" height="600"${k.fit === 'top' ? ' class="fit-top"' : ''}>` : '<span class="k-fallback" aria-hidden="true"></span>'}
           <span class="k-count">${soon ? 'قريباً' : `${n} صنف`}</span>
           <h3>${esc(k.title)}</h3>
           <p>${esc(k.text)}</p>
@@ -275,6 +275,7 @@
         <div class="card-media">
           ${media(it)}
           ${hasSizes ? `<span class="tag">${it.sizes.length} خيارات</span>` : ''}
+          ${it.contents ? `<span class="tag">${it.contents.length} أصناف · ${it.contents.reduce((a, c) => a + c.qty, 0)} قطعة</span>` : ''}
         </div>
         <div class="card-body">
           <h3 class="card-title">${esc(it.name)}</h3>
@@ -295,7 +296,7 @@
 
     if (q) {
       renderSubTabs(null);
-      const hits = ALL.filter((it) => norm(it.name + ' ' + (it.includes || '') + ' ' + it.desc).includes(q));
+      const hits = ALL.filter((it) => norm(it.name + ' ' + (it.includes || '') + ' ' + it.desc + ' ' + (it.contents || []).map((c) => c.name).join(' ')).includes(q));
       visibleList = hits;
       meta.textContent = hits.length ? `${hits.length} نتيجة لـ «${menuState.q.trim()}»` : '';
       if (!hits.length) {
@@ -426,6 +427,15 @@
         <h2 id="itemTitle">${esc(it.name)}</h2>
         ${it.desc && it.desc !== it.name ? `<p class="item-desc">${esc(it.desc)}</p>` : ''}
         ${it.includes ? `<p class="item-includes">${icon('i-check')} المكونات: ${esc(it.includes)}</p>` : ''}
+        ${it.contents ? `
+          <div>
+            <p class="field-label">محتويات الصحن</p>
+            <ol class="contents-list">
+              ${it.contents.map((c) => `<li><span>${esc(c.name)}</span><b>× ${c.qty}</b></li>`).join('')}
+            </ol>
+            ${it.extra ? `<p class="item-includes" style="margin-top:12px">${icon('i-star')} ${esc(it.extra)}</p>` : ''}
+            ${it.img ? `<a class="poster-link" href="${it.img}" target="_blank" rel="noopener">${icon('i-book')} عرض صورة المنيو الأصلية</a>` : ''}
+          </div>` : ''}
         ${sizes.length ? `
           <fieldset>
             <legend class="field-label">اختر الحجم</legend>
@@ -448,7 +458,7 @@
           <output id="itemQty" aria-live="polite">1</output>
           <button type="button" data-q="-1" aria-label="إنقاص">${icon('i-minus')}</button>
         </div>
-        <button type="button" class="btn btn-primary" id="itemAdd">${icon('i-bag')} <span>أضف للسلة · <span id="itemTotal"></span></span></button>
+        <button type="button" class="btn btn-primary" id="itemAdd">${icon('i-bag')} <span>أضف<span class="hide-sm"> للسلة</span> · <span id="itemTotal"></span></span></button>
       </div>`;
 
     const body = $('#itemBody');
