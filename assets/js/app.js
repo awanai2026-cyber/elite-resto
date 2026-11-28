@@ -14,14 +14,14 @@
     hours: { open: '09:00', close: '22:30', tz: 'Asia/Damascus' },
     kitchens: {
       1: { title: 'فرن ايليت', text: 'مناقيش وبيتزا طازجة تُخبز أمامك بعجينة اليوم.', img: 'assets/img/menu/50.webp' },
-      3: { title: 'المطبخ الشرقي', text: 'كبب ووجبات حلبية أصيلة بنَفَس البيت الحلبي.', img: 'assets/img/hero/main.webp' },
-      37: { title: 'المطبخ الغربي', text: 'بطاطا وساندويشات ووجبات — زنجر، كريسبي، فاهيتا، اسكالوب والمزيد.', img: 'assets/img/menu/3726.webp' },
+      3: { title: 'المطبخ الحلبي', text: 'كبب ووجبات حلبية أصيلة بنَفَس البيت الحلبي.', img: 'assets/img/hero/main.webp' },
+      37: { title: 'ايليت الغربي', text: 'بطاطا وساندويشات ووجبات — زنجر، كريسبي، فاهيتا، اسكالوب والمزيد.', img: 'assets/img/menu/3726.webp' },
       40: { title: 'الصحون الفرنسية', text: 'صحون ضيافة مشكّلة — مثالية للمناسبات والعزائم.', img: null },
     },
     // صور الواجهة المتحركة — item = رقم الصنف (يفتح تفاصيله عند الضغط على الاسم)
-    kitchenOrder: [3, 37, 40, 1], // ترتيب المطابخ في الموقع
+    kitchenOrder: [3, 40, 37, 1], // ترتيب المطابخ في الموقع
     defaultCat: 3,                // القسم المفتوح أول ما تفتح القائمة
-    chef: { name: 'الشيف دلال الحناوي', kitchens: [3, 37, 40] }, // المطابخ يلي بإشراف الشيف
+    chef: { name: 'الشيف دلال الحناوي', kitchens: [3, 40] }, // المطابخ يلي بإشراف الشيف
     heroInterval: 6000,
     heroSlides: [
       { img: 'assets/img/hero/main.webp', item: 106 },
@@ -44,7 +44,7 @@
   const BADGES = { chef: 'assets/img/brand/chef-badge.webp', elite: 'assets/img/brand/logo.webp' };
   // شعارات كل مطبخ (elite = شعار ايليت، chef = شعار الشيف دلال الحناوي)
   const LOGOS = { elite: 'assets/img/brand/logo.webp', chef: 'assets/img/brand/aleppo.webp' };
-  const KITCHEN_LOGOS = { 3: ['elite', 'chef'], 37: ['chef'], 40: ['chef'], 1: ['elite'] };
+  const KITCHEN_LOGOS = { 3: ['elite', 'chef'], 40: ['chef'], 37: ['elite'], 1: ['elite'] };
   const logosHTML = (catId, size, cls = 'logo-stack') => {
     const l = KITCHEN_LOGOS[catId] || [];
     return l.length ? `<span class="${cls}" aria-hidden="true">${l.map((k) => `<img src="${LOGOS[k]}" alt="" width="${size}" height="${size}">`).join('')}</span>` : '';
@@ -92,7 +92,7 @@
     if (!it.img && it.contents && !thumb) return platter(it);
     if (it.img) return `<img src="${it.img}" alt="${esc(it.name)}" width="800" height="600" ${lazy ? 'loading="lazy" decoding="async"' : ''} class="${cls}">`;
     if (it.icon) {
-      return `<div class="dish-ph dish-ph-${it.icon}" role="img" aria-label="${esc(it.name)}">${icon('i-' + it.icon)}${thumb ? '' : '<span>المطبخ الغربي</span>'}</div>`;
+      return `<div class="dish-ph dish-ph-${it.icon}" role="img" aria-label="${esc(it.name)}">${icon('i-' + it.icon)}${thumb ? '' : '<span>ايليت الغربي</span>'}</div>`;
     }
     const b = it.badge === 'elite' ? 'elite' : 'chef';
     return `<div class="ph ${b}"><img src="${BADGES[b]}" alt="${esc(it.name)}" width="300" height="300" loading="lazy"></div>`;
