@@ -243,7 +243,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 180000,
-      "img": null,
+      "img": "assets/img/menu/3723.webp",
       "icon": "meal",
       "sizes": []
      },
@@ -253,7 +253,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 75000,
-      "img": null,
+      "img": "assets/img/menu/3724.webp",
       "icon": "meal",
       "sizes": []
      },
@@ -263,7 +263,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 75000,
-      "img": null,
+      "img": "assets/img/menu/3725.webp",
       "icon": "meal",
       "sizes": []
      },
@@ -273,7 +273,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 75000,
-      "img": null,
+      "img": "assets/img/menu/3726.webp",
       "icon": "meal",
       "sizes": []
      },
