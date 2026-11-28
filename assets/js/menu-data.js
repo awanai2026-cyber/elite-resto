@@ -717,8 +717,7 @@ window.MENU = [
       "desc": "صحن ضيافة مشكّل من مطبخ الشيف دلال الحناوي — 8 أصناف (10 قطع).",
       "includes": "",
       "price": 75000,
-      "img": "assets/img/menu/french-1.webp",
-      "fit": "top",
+      "img": null,
       "sizes": [],
       "contents": [
        {
@@ -754,7 +753,8 @@ window.MENU = [
         "qty": 1
        }
       ],
-      "extra": ""
+      "extra": "",
+      "tier": "الأولى"
      },
      {
       "id": 9002,
@@ -762,8 +762,7 @@ window.MENU = [
       "desc": "صحن ضيافة مشكّل من مطبخ الشيف دلال الحناوي — 9 أصناف (13 قطعة).",
       "includes": "",
       "price": 125000,
-      "img": "assets/img/menu/french-2.webp",
-      "fit": "top",
+      "img": null,
       "sizes": [],
       "contents": [
        {
@@ -803,7 +802,8 @@ window.MENU = [
         "qty": 1
        }
       ],
-      "extra": ""
+      "extra": "",
+      "tier": "Extra"
      },
      {
       "id": 9003,
@@ -811,8 +811,7 @@ window.MENU = [
       "desc": "صحن ضيافة مشكّل من مطبخ الشيف دلال الحناوي — 11 صنفاً (15 قطعة) مع التزيين بالدانتيل.",
       "includes": "",
       "price": 180000,
-      "img": "assets/img/menu/french-3.webp",
-      "fit": "top",
+      "img": null,
       "sizes": [],
       "contents": [
        {
@@ -860,7 +859,8 @@ window.MENU = [
         "qty": 1
        }
       ],
-      "extra": "التزيين بالدانتيل"
+      "extra": "التزيين بالدانتيل",
+      "tier": "Golden"
      },
      {
       "id": 9004,
@@ -868,8 +868,7 @@ window.MENU = [
       "desc": "صحن ضيافة مشكّل من مطبخ الشيف دلال الحناوي — 12 صنفاً (16 قطعة) مع التزيين بالدانتيل.",
       "includes": "",
       "price": 200000,
-      "img": "assets/img/menu/french-4.webp",
-      "fit": "top",
+      "img": null,
       "sizes": [],
       "contents": [
        {
@@ -921,7 +920,8 @@ window.MENU = [
         "qty": 1
        }
       ],
-      "extra": "التزيين بالدانتيل"
+      "extra": "التزيين بالدانتيل",
+      "tier": "VIP"
      }
     ]
    }

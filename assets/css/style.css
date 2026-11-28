@@ -454,8 +454,6 @@ body.dialog-open { overflow: hidden; }
 .item-content h2 { font-family: var(--f-display); font-size: 1.6rem; }
 .item-desc { color: var(--text-2); white-space: pre-line; font-size: .95rem; }
 .item-includes { display: inline-flex; align-items: center; gap: 8px; font-size: .88rem; color: var(--gold-2); background: var(--gold-soft); border: 1px solid rgba(217, 173, 98, .25); padding: 6px 12px; border-radius: 999px; justify-self: start; }
-.fit-top { object-position: center top !important; }
-.kitchen-card img.fit-top { filter: brightness(.6) saturate(.9); }
 .contents-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; counter-reset: c; }
 .contents-list li {
   counter-increment: c; display: flex; align-items: center; gap: 10px;
@@ -464,8 +462,34 @@ body.dialog-open { overflow: hidden; }
 .contents-list li::before { content: counter(c); width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--gold-soft); color: var(--gold-2); font-size: .75rem; font-weight: 700; }
 .contents-list span { flex: 1; }
 .contents-list b { color: var(--gold-2); font-weight: 700; white-space: nowrap; }
-.poster-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; min-height: 44px; color: var(--gold-2); font-weight: 600; font-size: .9rem; text-decoration: underline; text-underline-offset: 4px; }
-.poster-link:hover { color: #fff; }
+/* platter panel (French platters — shown instead of a photo) */
+.platter {
+  position: relative; width: 100%; height: 100%; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  padding: 12px 18px; text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(217, 173, 98, .22), transparent 60%),
+    linear-gradient(160deg, #2a2016 0%, #15100b 70%);
+}
+.platter::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(217, 173, 98, .35); border-radius: 14px; pointer-events: none; }
+.platter-k { color: var(--muted); font-size: .72rem; font-weight: 600; letter-spacing: .02em; }
+.platter-tier { font-family: var(--f-display); font-weight: 700; font-size: 1.7rem; line-height: 1.1; color: var(--gold-2); }
+.platter-sum { color: var(--text-2); font-size: .74rem; font-weight: 600; }
+.platter-list { width: 100%; max-width: 230px; margin-top: 6px; display: grid; gap: 3px; }
+.platter-list li { display: flex; justify-content: space-between; gap: 8px; font-size: .74rem; color: var(--text-2); padding-bottom: 3px; border-bottom: 1px dashed rgba(217, 173, 98, .2); }
+.platter-list b { color: var(--gold); font-weight: 700; }
+.platter-more { margin-top: 4px; font-size: .7rem; color: var(--gold); font-weight: 600; }
+.card:hover .platter { background: radial-gradient(circle at 50% 0%, rgba(217, 173, 98, .3), transparent 60%), linear-gradient(160deg, #2f2418 0%, #17110c 70%); }
+@media (max-width: 759px) {
+  .card .platter-list, .card .platter-more { display: none; }
+  .card .platter-tier { font-size: 1.6rem; }
+}
+.item-hero-platter { aspect-ratio: auto; }
+.item-hero-platter::after { display: none; }
+.platter-full { min-height: 190px; padding: 56px 24px 26px; }
+.platter-full::before { inset: 12px; }
+.platter-full .platter-tier { font-size: 2.6rem; }
+.platter-full .platter-sum { font-size: .85rem; }
 .field-label { display: block; font-weight: 700; font-size: .88rem; color: var(--text-2); margin-bottom: 8px; }
 .size-list { display: grid; gap: 8px; }
 .size-opt { position: relative; }
