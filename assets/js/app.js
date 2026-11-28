@@ -15,10 +15,12 @@
     kitchens: {
       1: { title: 'فرن ايليت', text: 'مناقيش وبيتزا طازجة تُخبز أمامك بعجينة اليوم.', img: 'assets/img/menu/50.webp' },
       3: { title: 'المطبخ الحلبي', text: 'كبب ووجبات حلبية أصيلة بإشراف الشيف دلال الحناوي.', img: 'assets/img/hero/main.webp' },
-      37: { title: 'ايليت الغربي', text: 'أطباق غربية بلمسة ايليت — نحضّرها لكم بعناية.', img: null },
+      37: { title: 'ايليت الغربي', text: 'بطاطا وساندويشات ووجبات — زنجر، كريسبي، فاهيتا، اسكالوب والمزيد.', img: null },
       40: { title: 'الصحون الفرنسية', text: 'صحون ضيافة مشكّلة من مطبخ الشيف دلال الحناوي — مثالية للمناسبات والعزائم.', img: null },
     },
     // صور الواجهة المتحركة — item = رقم الصنف (يفتح تفاصيله عند الضغط على الاسم)
+    kitchenOrder: [3, 1, 37, 40], // ترتيب المطابخ في الموقع
+    defaultCat: 1,               // القسم المفتوح أول ما تفتح القائمة
     heroInterval: 6000,
     heroSlides: [
       { img: 'assets/img/hero/main.webp', item: 106 },
@@ -81,6 +83,9 @@
   function media(it, { lazy = true, cls = '', thumb = false } = {}) {
     if (!it.img && it.contents && !thumb) return platter(it);
     if (it.img) return `<img src="${it.img}" alt="${esc(it.name)}" width="800" height="600" ${lazy ? 'loading="lazy" decoding="async"' : ''} class="${cls}">`;
+    if (it.icon) {
+      return `<div class="dish-ph dish-ph-${it.icon}" role="img" aria-label="${esc(it.name)}">${icon('i-' + it.icon)}${thumb ? '' : '<span>ايليت الغربي</span>'}</div>`;
+    }
     const b = it.badge === 'elite' ? 'elite' : 'chef';
     return `<div class="ph ${b}"><img src="${BADGES[b]}" alt="${esc(it.name)}" width="300" height="300" loading="lazy"></div>`;
   }
@@ -235,7 +240,7 @@
 
   /* ─── kitchens ─── */
   function renderKitchens() {
-    $('#kitchenGrid').innerHTML = MENU.slice().sort((a, b) => catCount(b) - catCount(a)).map((c) => {
+    $('#kitchenGrid').innerHTML = MENU.slice().sort((a, b) => CONFIG.kitchenOrder.indexOf(a.id) - CONFIG.kitchenOrder.indexOf(b.id)).map((c) => {
       const k = CONFIG.kitchens[c.id] || { title: c.name, text: '', img: null };
       const n = catCount(c);
       const soon = n === 0;
@@ -261,8 +266,8 @@
   }
 
   /* ─── menu ─── */
-  const firstWithItems = MENU.find((c) => catCount(c) > 0);
-  const menuState = { cat: firstWithItems ? firstWithItems.id : (MENU[0] && MENU[0].id), sub: -1, q: '' };
+  const defCat = MENU.find((c) => c.id === CONFIG.defaultCat && catCount(c) > 0) || MENU.find((c) => catCount(c) > 0);
+  const menuState = { cat: defCat ? defCat.id : (MENU[0] && MENU[0].id), sub: -1, q: '' };
   let visibleList = []; // ordered list for modal prev/next
 
   function renderTabs() {

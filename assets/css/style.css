@@ -462,6 +462,19 @@ body.dialog-open { overflow: hidden; }
 .contents-list li::before { content: counter(c); width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--gold-soft); color: var(--gold-2); font-size: .75rem; font-weight: 700; }
 .contents-list span { flex: 1; }
 .contents-list b { color: var(--gold-2); font-weight: 700; white-space: nowrap; }
+/* icon panel for dishes without a photo yet (Elite Western) */
+.dish-ph {
+  width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  color: var(--gold); background: radial-gradient(circle at 50% 35%, rgba(217, 173, 98, .2), transparent 62%), linear-gradient(160deg, #241b14, #120e0b 75%);
+}
+.dish-ph .ic { width: 38%; height: auto; max-width: 92px; aspect-ratio: 1; stroke-width: 1.2; transition: transform .5s var(--ease); }
+.dish-ph span { font-size: .72rem; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
+.dish-ph-sandwich { background: radial-gradient(circle at 50% 35%, rgba(227, 38, 47, .2), transparent 62%), linear-gradient(160deg, #26150f, #120c0a 75%); }
+.dish-ph-meal { background: radial-gradient(circle at 50% 35%, rgba(241, 210, 154, .16), transparent 62%), linear-gradient(160deg, #1f1a14, #100d0a 75%); }
+.card:hover .dish-ph .ic { transform: scale(1.08) rotate(-3deg); }
+.cart-thumb .dish-ph .ic { width: 60%; }
+.item-hero .dish-ph .ic { max-width: 120px; }
+
 /* platter panel (French platters — shown instead of a photo) */
 .platter {
   position: relative; width: 100%; height: 100%; overflow: hidden;
