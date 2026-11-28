@@ -297,7 +297,8 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .chef-strip b { display: block; color: var(--gold-2); font-family: var(--f-display); font-size: 1.1rem; }
 .chef-strip span { color: var(--text-2); font-size: .88rem; }
 .chef-line { display: inline-flex; align-items: center; gap: 8px; color: var(--gold-2); font-weight: 600; font-size: .9rem; margin-top: -8px; }
-.chef-line img { width: 24px; height: 24px; border-radius: 50%; }
+.chef-line .logo-stack img { width: 24px; height: 24px; box-shadow: 0 0 0 1.5px var(--surface); }
+.chef-line .logo-stack img + img { margin-inline-start: -5px; }
 
 /* ─── menu ─── */
 .menu { background: var(--bg-2); }
@@ -308,6 +309,24 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   background: linear-gradient(180deg, var(--bg-2) 80%, rgba(18, 15, 13, 0));
 }
 .cat-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; flex: 1 1 520px; min-width: 0; padding: 2px; }
+.cat-tabs { cursor: grab; user-select: none; -webkit-user-select: none; --fade: 36px; }
+.cat-tabs.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.cat-tabs.is-dragging .cat-tab { pointer-events: none; }
+.cat-tabs.more-start { -webkit-mask-image: linear-gradient(to left, transparent 0, #000 var(--fade)); mask-image: linear-gradient(to left, transparent 0, #000 var(--fade)); }
+.cat-tabs.more-end { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade)); mask-image: linear-gradient(to right, transparent 0, #000 var(--fade)); }
+.cat-tabs.more-start.more-end { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%); }
+.cat-tab img, .cat-tab .logo-stack img { -webkit-user-drag: none; }
+/* stacked kitchen logos (Elite + chef) */
+.logo-stack { display: inline-flex; flex: none; }
+.logo-stack img { border-radius: 50%; box-shadow: 0 0 0 2px var(--surface); background: var(--surface); }
+.logo-stack img + img { margin-inline-start: -7px; }
+.logo-stack img:first-child { position: relative; z-index: 1; }
+.cat-tab[aria-selected="true"] .logo-stack img { box-shadow: 0 0 0 2px var(--red-btn); }
+.cat-tab .logo-stack img { width: 34px; height: 34px; }
+.kitchen-card .k-chef .logo-stack img { width: 22px; height: 22px; box-shadow: 0 0 0 1.5px #15100c; }
+.kitchen-card .k-chef .logo-stack img + img { margin-inline-start: -5px; }
+.chef-strip .logo-stack img { width: 52px; height: 52px; box-shadow: 0 0 0 2px #1d1610; }
+.chef-strip .logo-stack img + img { margin-inline-start: -10px; }
 .cat-tabs::-webkit-scrollbar { display: none; }
 .cat-tab {
   display: inline-flex; align-items: center; gap: 10px; flex: none; scroll-snap-align: start;

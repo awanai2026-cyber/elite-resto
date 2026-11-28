@@ -42,9 +42,14 @@
 
   const MENU = window.MENU || [];
   const BADGES = { chef: 'assets/img/brand/chef-badge.webp', elite: 'assets/img/brand/logo.webp' };
-  const CAT_ICONS = { 1: 'assets/img/brand/logo.webp', 3: 'assets/img/brand/aleppo.webp', 37: 'assets/img/brand/aleppo.webp', 40: 'assets/img/brand/aleppo.webp' };
+  // شعارات كل مطبخ (elite = شعار ايليت، chef = شعار الشيف دلال الحناوي)
+  const LOGOS = { elite: 'assets/img/brand/logo.webp', chef: 'assets/img/brand/aleppo.webp' };
+  const KITCHEN_LOGOS = { 3: ['elite', 'chef'], 37: ['chef'], 40: ['chef'], 1: ['elite'] };
+  const logosHTML = (catId, size, cls = 'logo-stack') => {
+    const l = KITCHEN_LOGOS[catId] || [];
+    return l.length ? `<span class="${cls}" aria-hidden="true">${l.map((k) => `<img src="${LOGOS[k]}" alt="" width="${size}" height="${size}">`).join('')}</span>` : '';
+  };
   const isChef = (catId) => CONFIG.chef.kitchens.includes(catId);
-  const CHEF_BADGE = 'assets/img/brand/aleppo.webp';
 
   /* ─── helpers ─── */
   const $ = (s, el = document) => el.querySelector(s);
@@ -252,7 +257,7 @@
           ${k.img ? `<img src="${k.img}" alt="" loading="lazy" decoding="async" width="800" height="600">` : '<span class="k-fallback" aria-hidden="true"></span>'}
           <span class="k-top">
             <span class="k-count">${soon ? 'قريباً' : `${n} صنف`}</span>
-            ${isChef(c.id) ? `<span class="k-chef"><img src="${CHEF_BADGE}" alt="" width="22" height="22">${esc(CONFIG.chef.name)}</span>` : ''}
+            ${isChef(c.id) ? `<span class="k-chef">${logosHTML(c.id, 22)}${esc(CONFIG.chef.name)}</span>` : ''}
           </span>
           <h3>${esc(k.title)}</h3>
           <p>${esc(k.text)}</p>
@@ -279,7 +284,7 @@
   function renderTabs() {
     $('#catTabs').innerHTML = MENU.map((c) => {
       const sel = !menuState.q && c.id === menuState.cat;
-      const ico = CAT_ICONS[c.id] ? `<img src="${CAT_ICONS[c.id]}" alt="" width="34" height="34">` : `<span class="cat-initial" aria-hidden="true">${esc(c.name.trim()[0])}</span>`;
+      const ico = logosHTML(c.id, 34) || `<span class="cat-initial" aria-hidden="true">${esc(c.name.trim()[0])}</span>`;
       const n = catCount(c);
       return `<button type="button" role="tab" class="cat-tab" aria-selected="${sel}" data-cat="${c.id}">${ico}<span>${esc(c.name)} <span class="cat-n">${n ? `(${n})` : '· قريباً'}</span></span></button>`;
     }).join('');
@@ -355,7 +360,7 @@
     const k = CONFIG.kitchens[cat.id];
     const strip = isChef(cat.id) ? `
       <div class="chef-strip">
-        <img src="${CHEF_BADGE}" alt="" width="56" height="56" loading="lazy">
+        ${logosHTML(cat.id, 52)}
         <div><b>بإشراف ${esc(CONFIG.chef.name)}</b><span>${esc(k ? k.text : '')}</span></div>
       </div>` : '';
     grid.innerHTML = strip + subs.map((s) => `
@@ -365,10 +370,44 @@
       </section>`).join('');
   }
 
+  /* سحب الشريط بالماوس + إظهار أطراف متلاشية لما يكون في أقسام مخفية */
+  function dragScroll(el) {
+    let down = false; let moved = false; let startX = 0; let startLeft = 0;
+    const edges = () => {
+      const max = el.scrollWidth - el.clientWidth;
+      const pos = Math.abs(el.scrollLeft);
+      el.classList.toggle('more-start', pos > 4);
+      el.classList.toggle('more-end', pos < max - 4);
+    };
+    el.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; startX = e.clientX; startLeft = el.scrollLeft;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 5) { moved = true; el.classList.add('is-dragging'); }
+      if (moved) el.scrollLeft = startLeft - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!down) return;
+      down = false;
+      el.classList.remove('is-dragging');
+    });
+    // a drag should not count as a click on a tab
+    el.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+    el.addEventListener('dragstart', (e) => e.preventDefault());
+    el.addEventListener('scroll', edges, { passive: true });
+    window.addEventListener('resize', edges);
+    new MutationObserver(edges).observe(el, { childList: true });
+    edges();
+  }
+
   function clearSearch() { menuState.q = ''; $('#menuSearch').value = ''; }
 
   function initMenu() {
     renderMenu();
+    dragScroll($('#catTabs'));
 
     $('#catTabs').addEventListener('click', (e) => {
       const b = e.target.closest('[data-cat]');
@@ -458,7 +497,7 @@
       </div>
       <div class="item-content">
         <h2 id="itemTitle">${esc(it.name)}</h2>
-        ${isChef(it.catId) ? `<p class="chef-line"><img src="${CHEF_BADGE}" alt="" width="24" height="24">من مطبخ ${esc(CONFIG.chef.name)}</p>` : ''}
+        ${isChef(it.catId) ? `<p class="chef-line">${logosHTML(it.catId, 24)}من مطبخ ${esc(CONFIG.chef.name)}</p>` : ''}
         ${it.desc && it.desc !== it.name ? `<p class="item-desc">${esc(it.desc)}</p>` : ''}
         ${it.includes ? `<p class="item-includes">${icon('i-check')} المكونات: ${esc(it.includes)}</p>` : ''}
         ${it.contents ? `
