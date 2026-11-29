@@ -595,7 +595,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 27000,
-      "img": null,
+      "img": "assets/img/menu/3702.webp",
       "icon": "fries",
       "sizes": []
      },
@@ -625,7 +625,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 40000,
-      "img": null,
+      "img": "assets/img/menu/3705.webp",
       "icon": "fries",
       "sizes": []
      },
@@ -635,7 +635,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 40000,
-      "img": null,
+      "img": "assets/img/menu/3706.webp",
       "icon": "fries",
       "sizes": []
      },
@@ -645,7 +645,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 48000,
-      "img": null,
+      "img": "assets/img/menu/3707.webp",
       "icon": "fries",
       "sizes": []
      },
@@ -655,7 +655,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 27000,
-      "img": null,
+      "img": "assets/img/menu/3708.webp",
       "icon": "fries",
       "sizes": []
      }
@@ -690,7 +690,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 45000,
-      "img": null,
+      "img": "assets/img/menu/3711.webp",
       "icon": "sandwich",
       "sizes": []
      },
@@ -700,7 +700,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 38000,
-      "img": null,
+      "img": "assets/img/menu/3712.webp",
       "icon": "sandwich",
       "sizes": []
      },
@@ -710,7 +710,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 42000,
-      "img": null,
+      "img": "assets/img/menu/3713.webp",
       "icon": "sandwich",
       "sizes": []
      },
@@ -720,7 +720,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 42000,
-      "img": null,
+      "img": "assets/img/menu/3714.webp",
       "icon": "sandwich",
       "sizes": []
      },
@@ -730,7 +730,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 42000,
-      "img": null,
+      "img": "assets/img/menu/3715.webp",
       "icon": "sandwich",
       "sizes": []
      },
@@ -740,7 +740,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 42000,
-      "img": null,
+      "img": "assets/img/menu/3716.webp",
       "icon": "sandwich",
       "sizes": []
      },
@@ -760,7 +760,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 30000,
-      "img": null,
+      "img": "assets/img/menu/3718.webp",
       "icon": "sandwich",
       "sizes": []
      },
@@ -770,7 +770,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 50000,
-      "img": null,
+      "img": "assets/img/menu/3719.webp",
       "icon": "sandwich",
       "sizes": []
      },
@@ -780,7 +780,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 48000,
-      "img": null,
+      "img": "assets/img/menu/3720.webp",
       "icon": "sandwich",
       "sizes": []
      },
@@ -790,7 +790,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 48000,
-      "img": null,
+      "img": "assets/img/menu/3721.webp",
       "icon": "sandwich",
       "sizes": []
      },
@@ -875,7 +875,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 75000,
-      "img": null,
+      "img": "assets/img/menu/3729.webp",
       "icon": "meal",
       "sizes": []
      },
@@ -895,7 +895,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 75000,
-      "img": null,
+      "img": "assets/img/menu/3731.webp",
       "icon": "meal",
       "sizes": []
      },
@@ -905,7 +905,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 75000,
-      "img": null,
+      "img": "assets/img/menu/3732.webp",
       "icon": "meal",
       "sizes": []
      }
