@@ -670,7 +670,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 40000,
-      "img": null,
+      "img": "assets/img/menu/3709.webp",
       "icon": "sandwich",
       "sizes": []
      },
@@ -680,7 +680,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 35000,
-      "img": null,
+      "img": "assets/img/menu/3710.webp",
       "icon": "sandwich",
       "sizes": []
      },
@@ -855,7 +855,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 75000,
-      "img": null,
+      "img": "assets/img/menu/3727.webp",
       "icon": "meal",
       "sizes": []
      },
