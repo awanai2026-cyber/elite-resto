@@ -605,7 +605,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 25000,
-      "img": null,
+      "img": "assets/img/menu/3703.webp",
       "icon": "fries",
       "sizes": []
      },
