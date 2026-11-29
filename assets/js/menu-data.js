@@ -615,7 +615,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 40000,
-      "img": null,
+      "img": "assets/img/menu/3704.webp",
       "icon": "fries",
       "sizes": []
      },
@@ -885,7 +885,7 @@ window.MENU = [
       "desc": "",
       "includes": "",
       "price": 75000,
-      "img": null,
+      "img": "assets/img/menu/3730.webp",
       "icon": "meal",
       "sizes": []
      },
