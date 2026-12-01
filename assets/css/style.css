@@ -261,23 +261,44 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; flex: none; }
 .brand img { width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255, 255, 255, .12); }
-/* header logo: bigger, flips to a pizza every 5s, holds 1s, flips back */
-.brand-flip { width: 58px; height: 58px; flex: none; perspective: 600px; }
-.brand-flip-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; animation: logoFlip 7s cubic-bezier(.45, .05, .25, 1) infinite; }
-.brand-flip .brand-face {
-  position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%;
-  backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, .14), 0 6px 18px rgba(0, 0, 0, .35);
+/* header logo = a two-sided coin: Elite logo on the front, pizza on the back.
+   Shows the logo 5s, flips to the pizza, holds 1s, flips again back to the logo. */
+.coin { position: relative; width: 58px; height: 58px; flex: none; -webkit-perspective: 500px; perspective: 500px; }
+.coin::after { /* soft shadow under the coin */
+  content: ""; position: absolute; left: 12%; right: 12%; bottom: -6px; height: 8px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .45), transparent); animation: coinShadow 7s ease-in-out infinite; pointer-events: none;
 }
-.brand-flip .brand-back { transform: rotateY(180deg); }
-@keyframes logoFlip {
-  0%, 71.4% { transform: rotateY(0); }        /* logo for 5s */
-  78.6%, 92.9% { transform: rotateY(180deg); } /* flip ~0.5s, pizza for 1s */
-  100% { transform: rotateY(360deg); }         /* flip again back to the logo */
+.coin-inner {
+  position: absolute; inset: 0; display: block;
+  -webkit-transform-style: preserve-3d; transform-style: preserve-3d;
+  animation: coinFlip 7s cubic-bezier(.5, 0, .3, 1) infinite; will-change: transform;
 }
-.brand:hover .brand-flip-inner { animation-play-state: paused; }
-@media (max-width: 520px) { .brand-flip { width: 50px; height: 50px; } }
-@media (prefers-reduced-motion: reduce) { .brand-flip-inner { animation: none; } }
+.coin-face, .coin-edge { position: absolute; inset: 0; border-radius: 50%; display: block; }
+.coin-face {
+  overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  box-shadow: 0 0 0 2px #c99a4b, inset 0 0 0 1px rgba(255, 255, 255, .25);
+}
+.coin-face img { width: 100%; height: 100%; display: block; border-radius: 50%; box-shadow: none; }
+.coin-front { -webkit-transform: translateZ(3px); transform: translateZ(3px); background: #e3262f; }
+.coin-back { -webkit-transform: rotateY(180deg) translateZ(3px); transform: rotateY(180deg) translateZ(3px); background: #2b1a0e; }
+.coin-edge { /* thin gold discs = the coin's thickness, visible mid-flip */
+  -webkit-transform: translateZ(var(--z)); transform: translateZ(var(--z));
+  background: radial-gradient(circle, #e7c27a 0 60%, #a8792f 100%);
+}
+@keyframes coinFlip {
+  0%, 71.4% { transform: rotateY(0) scale(1); }
+  75% { transform: rotateY(90deg) scale(1.12); }
+  78.6%, 92.9% { transform: rotateY(180deg) scale(1); }
+  96.4% { transform: rotateY(270deg) scale(1.12); }
+  100% { transform: rotateY(360deg) scale(1); }
+}
+@keyframes coinShadow {
+  0%, 71.4%, 78.6%, 92.9%, 100% { opacity: 1; transform: scaleX(1); }
+  75%, 96.4% { opacity: .5; transform: scaleX(.7); }
+}
+.brand:hover .coin-inner, .brand:hover .coin::after { animation-play-state: paused; }
+@media (max-width: 520px) { .coin { width: 50px; height: 50px; } }
+@media (prefers-reduced-motion: reduce) { .coin-inner, .coin::after { animation: none; } }
 .brand-text { font-family: var(--f-display); font-weight: 700; font-size: var(--fs-xl); }
 .brand-text em { font-family: var(--f-latin); font-style: italic; color: var(--gold-2); font-weight: 700; }
 
