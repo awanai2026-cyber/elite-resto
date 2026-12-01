@@ -31,6 +31,7 @@
   --f-display: "Noto Kufi Arabic", "IBM Plex Sans Arabic", system-ui, sans-serif;
   --f-body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
   --f-latin: "Playfair Display", Georgia, serif;
+  --f-brand: "Montserrat", "Segoe UI", sans-serif; /* ELITE wordmark in the header/footer */
   --f-accent: "Mirza", "Noto Kufi Arabic", serif; /* tagline only */
 
   /* type scale (one scale for the whole site) */
@@ -300,7 +301,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 @media (max-width: 520px) { .coin { width: 50px; height: 50px; } }
 @media (prefers-reduced-motion: reduce) { .coin-inner, .coin::after { animation: none; } }
 .brand-text { font-family: var(--f-display); font-weight: 700; font-size: var(--fs-xl); }
-.brand-text em { font-family: var(--f-latin); font-style: italic; color: var(--gold-2); font-weight: 700; }
+.brand-text em { font-family: var(--f-brand); font-style: normal; font-weight: 600; text-transform: uppercase; letter-spacing: .18em; font-size: .86em; color: var(--gold-2); margin-inline-start: .15em; }
 
 .main-nav { display: flex; gap: 4px; }
 .main-nav a { padding: 8px 14px; border-radius: 999px; color: var(--text-2); font-weight: 500; font-size: var(--fs-md); transition: color .2s, background-color .2s; }
