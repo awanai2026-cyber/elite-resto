@@ -31,7 +31,7 @@
   --f-display: "Noto Kufi Arabic", "IBM Plex Sans Arabic", system-ui, sans-serif;
   --f-body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
   --f-latin: "Playfair Display", Georgia, serif;
-  --f-accent: "Aref Ruqaa", "Noto Kufi Arabic", serif; /* calligraphic tagline only */
+  --f-accent: "Amiri", "Noto Kufi Arabic", serif; /* tagline only */
 
   /* type scale (one scale for the whole site) */
   --fs-2xs: .75rem;    /* 12px — tags, captions */
@@ -342,7 +342,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 }
 .hero-content { padding-block: calc(var(--header-h) + 48px) 96px; max-width: 1200px; }
 .hero-content > * { max-width: 620px; }
-.eyebrow { display: inline-flex; align-items: center; gap: 12px; color: var(--gold-2); font-weight: 700; font-size: clamp(1.5rem, 3vw, 2rem); font-family: var(--f-accent); line-height: 1.6; margin-bottom: 18px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 12px; color: var(--gold-2); font-weight: 700; font-size: clamp(1.375rem, 2.6vw, 1.75rem); font-family: var(--f-accent); line-height: 1.6; margin-bottom: 18px; }
 .eyebrow-line { width: 40px; height: 1px; background: linear-gradient(270deg, var(--gold), transparent); }
 .hero-title { font-family: var(--f-display); font-weight: 700; font-size: var(--fs-display); line-height: var(--lh-tight); margin-bottom: 18px; }
 .hero-title .latin { color: #fff; font-weight: 700; }
