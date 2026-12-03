@@ -395,7 +395,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .hero-caption .ic { color: var(--gold); width: 16px; height: 16px; }
 @keyframes capIn { from { opacity: 0; transform: translateY(6px); } }
 .hero-dots { display: flex; align-items: center; margin-inline-start: auto; }
-.hero-dots button { width: 28px; height: 44px; border: 0; background: none; display: grid; place-items: center; padding: 0; }
+.hero-dots button { width: 32px; height: 44px; border: 0; background: none; display: grid; place-items: center; padding: 0; }
 .hero-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, .35); transition: width .35s var(--ease), background-color .3s; }
 .hero-dots button[aria-current="true"]::before { width: 22px; background: var(--gold); }
 .hero-dots button:hover::before { background: rgba(255, 255, 255, .7); }
@@ -423,6 +423,17 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .kitchens { background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%); }
 .kitchen-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
 @media (min-width: 640px) { .kitchen-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
+/* phones: kitchens become a swipeable row instead of a tall stack */
+@media (max-width: 639px) {
+  .kitchen-grid {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%; gap: 12px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: -16px; padding: 4px 16px 10px; scroll-padding-inline: 16px;
+  }
+  .kitchen-grid::-webkit-scrollbar { display: none; }
+  .kitchen-card { min-height: 270px; scroll-snap-align: start; padding: 20px; }
+  .kitchen-card.reveal { opacity: 1; transform: none; }
+}
 @media (min-width: 1100px) { .kitchen-grid { grid-template-columns: repeat(4, 1fr); } }
 .kitchen-card {
   position: relative; display: flex; flex-direction: column; justify-content: flex-end;
@@ -464,8 +475,11 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .chef-feature-text p:last-child { color: var(--text-2); max-width: 640px; }
 .chef-feature-text b { color: var(--text); }
 @media (max-width: 560px) {
-  .chef-feature { flex-direction: column; text-align: center; padding: 22px 18px; }
-  .chef-feature-text .kicker::after { display: inline-block; }
+  .chef-feature { gap: 14px; padding: 16px; align-items: center; }
+  .chef-feature-badge { width: 68px; height: 68px; box-shadow: 0 0 0 2px rgba(217, 173, 98, .35), 0 8px 18px rgba(0, 0, 0, .45); }
+  .chef-feature-text h3 { font-size: var(--fs-xl); margin-bottom: 4px; }
+  .chef-feature-text p:last-child { font-size: var(--fs-sm); line-height: 1.7; }
+  .chef-feature-text .kicker { font-size: var(--fs-xs); }
 }
 .chef-strip {
   display: flex; align-items: center; gap: 14px; margin: 14px 0 6px; padding: 12px 16px;
@@ -484,8 +498,8 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .menu { background: var(--bg-2); }
 .menu-toolbar {
   position: sticky; top: var(--header-h); z-index: 20;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 12px 0; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 0; margin-bottom: 6px;
   background: linear-gradient(180deg, var(--bg-2) 80%, transparent);
 }
 .cat-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; flex: 1 1 520px; min-width: 0; padding: 2px; }
@@ -531,9 +545,11 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 }
 .search input::placeholder { color: var(--muted); }
 .search input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
-@media (max-width: 640px) { .search { max-width: none; flex-basis: 100%; } }
+.menu-search-row { display: flex; justify-content: flex-end; margin-bottom: 4px; }
+@media (max-width: 640px) { .search { max-width: none; flex-basis: 100%; } .search input { min-height: 46px; } }
 
 .sub-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 4px; }
+@media (max-width: 640px) { .sub-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; } .sub-tabs::-webkit-scrollbar { display: none; } .sub-tab { flex: none; } }
 .sub-tab {
   min-height: 40px; padding: 6px 16px; border-radius: 999px; font-size: var(--fs-md); font-weight: 600;
   border: 1px solid var(--line); background: transparent; color: var(--muted); transition: all .2s;
@@ -627,6 +643,12 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   padding: 28px 20px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line);
   transition: transform .3s var(--ease), border-color .3s;
 }
+@media (max-width: 559px) {
+  .contact-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .contact-card { padding: 18px 10px; gap: 4px; }
+  .contact-ic { width: 46px; height: 46px; margin-bottom: 6px; }
+  .contact-value { font-size: var(--fs-sm); }
+}
 a.contact-card:hover { transform: translateY(-3px); border-color: rgba(217, 173, 98, .35); }
 .contact-ic { width: 56px; height: 56px; border-radius: var(--r-md); display: grid; place-items: center; background: var(--red-soft); color: var(--red-text); margin-bottom: 8px; }
 .contact-ic .ic { width: 24px; height: 24px; }
@@ -642,7 +664,7 @@ a.contact-card:hover { transform: translateY(-3px); border-color: rgba(217, 173,
 .footer-tag { margin-top: 12px; font-family: var(--f-accent); font-weight: 600; font-size: var(--fs-2xl); color: var(--gold-2); }
 .footer-h { font-size: var(--fs-md); color: var(--gold); margin-bottom: 14px; font-weight: 700; }
 .footer-links { display: grid; gap: 8px; }
-.footer-links a, .footer-links span { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: var(--fs-md); min-height: 32px; transition: color .2s; }
+.footer-links a, .footer-links span { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: var(--fs-md); min-height: 44px; transition: color .2s; }
 .footer-links a:hover { color: var(--text); }
 .footer-links .ic { color: var(--gold); }
 .footer-bottom { border-top: 1px solid var(--line); padding-block: 20px 28px; color: var(--footer-muted); font-size: var(--fs-xs); }
