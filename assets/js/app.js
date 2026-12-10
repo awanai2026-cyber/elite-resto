@@ -545,7 +545,7 @@
           </fieldset>` : `<p class="price" style="font-size:1.35rem">${fmt(it.price)}</p>`}
         <div class="field">
           <label class="field-label" for="itemNote">ملاحظة على الصنف <span class="muted">(اختياري)</span></label>
-          <textarea id="itemNote" rows="2" placeholder="مثال: بدون بصل، زيادة صوص…"></textarea>
+          <textarea id="itemNote" rows="2" maxlength="120" placeholder="مثال: بدون بصل، زيادة صوص…"></textarea>
         </div>
       </div>
       <div class="item-actions">
@@ -576,7 +576,7 @@
       const n = e.target.closest('[data-nav]');
       if (n && hasNav) openItem(list[(pos + +n.dataset.nav + list.length) % list.length].id);
       if (e.target.closest('#itemAdd')) {
-        addToCart(it, unit(), qty, $('#itemNote').value.trim());
+        addToCart(it, unit(), qty, cleanText($('#itemNote').value, 120));
         closeDialog($('#itemDialog'));
       }
     };
@@ -585,7 +585,23 @@
   }
 
   /* ─── cart ─── */
-  let cart = store.get('elite-cart', []).filter((c) => byId.has(c.id));
+  // The saved cart lives in the visitor's browser and can be edited by hand, so rebuild every
+  // line from the real menu: name and price always come from menu-data, never from storage.
+  const cleanText = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
+  function sanitizeCart(raw) {
+    if (!Array.isArray(raw)) return [];
+    return raw.slice(0, 50).map((c) => {
+      const it = c && byId.get(+c.id);
+      if (!it) return null;
+      const size = it.sizes.find((z) => z.name === c.size) || null;
+      if (it.sizes.length && !size) return null;
+      const note = cleanText(c.note, 120);
+      const qty = Math.max(1, Math.min(99, parseInt(c.qty, 10) || 1));
+      return { key: `${it.id}|${size ? size.id : ''}|${note}`, id: it.id, name: it.name, size: size ? size.name : '', price: size ? size.price : it.price, qty, note };
+    }).filter(Boolean);
+  }
+  let cart = sanitizeCart(store.get('elite-cart', []));
+  store.set('elite-cart', cart); // persist the cleaned cart straight away
 
   function saveCart() { store.set('elite-cart', cart); renderCart(); }
 

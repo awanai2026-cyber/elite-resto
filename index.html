@@ -3,20 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>مطعم Elite | الذوق الفاخر — دمشق</title>
   <meta name="description" content="مطعم Elite في دمشق — المطبخ الحلبي والصحون الفرنسية بإشراف الشيف العالمية دلال الحناوي، ومعها ايليت الغربي وفرن ايليت للمعجنات والبيتزا. تصفّح القائمة واطلب مباشرة عبر واتساب.">
   <meta name="theme-color" content="#0d0b0a">
-  <script>
-    /* apply the saved day/night choice before first paint */
-    (function () {
-      var t = null;
-      try { t = localStorage.getItem('elite-theme'); } catch (e) {}
-      var r = document.documentElement;
-      if (t === 'light' || t === 'dark') r.setAttribute('data-theme', t);
-      var light = t ? t === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches;
-      if (light) r.classList.add('is-light');
-    })();
-  </script>
+  <script src="assets/js/theme-init.js"></script>
   <meta property="og:type" content="restaurant">
   <meta property="og:title" content="مطعم Elite | الذوق الفاخر">
   <meta property="og:description" content="أشهى الأطباق بأرقى المذاقات — اطلب الآن عبر واتساب">
@@ -220,7 +212,7 @@
         <label class="search">
           <svg class="ic"><use href="#i-search"/></svg>
           <span class="sr-only">ابحث في القائمة</span>
-          <input type="search" id="menuSearch" placeholder="ابحث عن صنف… مثل: كبة، بيتزا" autocomplete="off">
+          <input type="search" id="menuSearch" maxlength="60" placeholder="ابحث عن صنف… مثل: كبة، بيتزا" autocomplete="off">
         </label>
       </div>
       <div class="menu-toolbar" id="menuToolbar">
@@ -361,24 +353,24 @@
 
         <div class="field" id="fieldAddress" hidden>
           <label class="field-label" for="address">عنوان التوصيل</label>
-          <textarea id="address" rows="2" placeholder="الحي، الشارع، أقرب نقطة دالة…"></textarea>
+          <textarea id="address" rows="2" maxlength="300" placeholder="الحي، الشارع، أقرب نقطة دالة…"></textarea>
           <button class="btn btn-dashed" type="button" id="shareLoc"><svg class="ic"><use href="#i-locate"/></svg><span>مشاركة موقعي الحالي</span></button>
         </div>
 
         <div class="field-row" id="fieldTable" hidden>
           <div class="field">
             <label class="field-label" for="tableNo">رقم الطاولة</label>
-            <input id="tableNo" type="text" inputmode="numeric" placeholder="مثال: 3">
+            <input id="tableNo" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]*" placeholder="مثال: 3">
           </div>
           <div class="field">
             <label class="field-label" for="custName">الاسم (اختياري)</label>
-            <input id="custName" type="text" placeholder="مثال: أحمد">
+            <input id="custName" type="text" maxlength="40" placeholder="مثال: أحمد">
           </div>
         </div>
 
         <div class="field">
           <label class="field-label" for="orderNotes">ملاحظات الطلب</label>
-          <textarea id="orderNotes" rows="2" placeholder="أضف ملاحظاتك هنا…"></textarea>
+          <textarea id="orderNotes" rows="2" maxlength="300" placeholder="أضف ملاحظاتك هنا…"></textarea>
         </div>
         <p class="field-error" id="checkoutError" role="alert" hidden></p>
       </div>
@@ -417,11 +409,11 @@
     </fieldset>
     <div class="field">
       <label class="field-label" for="revName">اسمك <span class="req">*</span></label>
-      <input id="revName" type="text" placeholder="مثال: أحمد محمد" required>
+      <input id="revName" type="text" maxlength="40" placeholder="مثال: أحمد محمد" required>
     </div>
     <div class="field">
       <label class="field-label" for="revText">تعليقك <span class="muted">(اختياري)</span></label>
-      <textarea id="revText" rows="3" placeholder="شاركنا تجربتك مع الطعام والخدمة…"></textarea>
+      <textarea id="revText" rows="3" maxlength="500" placeholder="شاركنا تجربتك مع الطعام والخدمة…"></textarea>
     </div>
     <p class="field-error" id="reviewError" role="alert" hidden></p>
     <button class="btn btn-primary btn-block" type="submit"><svg class="ic"><use href="#i-send"/></svg>إرسال التقييم</button>
