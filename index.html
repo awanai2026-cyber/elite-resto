@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>مطعم Elite | الذوق الفاخر — دمشق</title>
+  <meta name="description" content="مطعم Elite في دمشق — المطبخ الحلبي والصحون الفرنسية بإشراف الشيف العالمية دلال الحناوي، ومعها ايليت الغربي وفرن ايليت للمعجنات والبيتزا. تصفّح القائمة واطلب مباشرة عبر واتساب.">
+  <meta name="theme-color" content="#0d0b0a">
+  <script src="assets/js/theme-init.js"></script>
+  <meta property="og:type" content="restaurant">
+  <meta property="og:title" content="مطعم Elite | الذوق الفاخر">
+  <meta property="og:description" content="أشهى الأطباق بأرقى المذاقات — اطلب الآن عبر واتساب">
+  <meta property="og:image" content="assets/img/hero/main.webp">
+  <link rel="icon" type="image/png" href="assets/img/brand/logo.png">
+  <link rel="apple-touch-icon" href="assets/img/brand/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mirza:wght@600&family=Noto+Kufi+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/hero/main.webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "مطعم Elite",
+    "image": "assets/img/hero/main.webp",
+    "telephone": "+963112144480",
+    "servesCuisine": ["حلبي", "غربي", "معجنات", "بيتزا"],
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "الجمارك - المنطقة الحرة",
+      "addressLocality": "دمشق",
+      "addressCountry": "SY"
+    },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      "opens": "09:00",
+      "closes": "22:30"
+    }],
+    "hasMenu": "#menu",
+    "sameAs": ["https://www.instagram.com/d2ue.elite/"]
+  }
+  </script>
+</head>
+<body>
+
+<!-- ═══ SVG ICON SPRITE ═══ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 14H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-fries" viewBox="0 0 24 24"><path d="M6 10h12l-1.6 10.2a1 1 0 0 1-1 .8H8.6a1 1 0 0 1-1-.8L6 10Z"/><path d="M8 10V4.5M11 10V3M14 10V4M17 10V5.5"/><path d="M6.6 14h10.8"/></symbol>
+    <symbol id="i-sandwich" viewBox="0 0 24 24"><path d="M4 10c0-3.3 3.6-5 8-5s8 1.7 8 5H4Z"/><path d="M3 13.2c1.5-.9 3-.9 4.5 0s3 .9 4.5 0 3-.9 4.5 0 3 .9 4.5 0"/><path d="M4 16h16v1.5A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5V16Z"/></symbol>
+    <symbol id="i-meal" viewBox="0 0 24 24"><path d="M3 17h18M5 17a7 7 0 0 1 14 0"/><path d="M12 8V6.5M10.5 6.5h3"/><path d="M4 20h16"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c4 0 7-2.8 7-7 0-4.5-4-7.5-5-11-3 2-4 5-3.5 7.5C9.5 9.5 8.5 8 8.3 6.5 6.4 8.3 5 10.8 5 14c0 4.2 3 7 7 7Z"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5V20h16V9.5M4 9.5c0 1.4 1.1 2.5 2.7 2.5S9.3 10.9 9.3 9.5c0 1.4 1.2 2.5 2.7 2.5s2.7-1.1 2.7-2.5c0 1.4 1.1 2.5 2.6 2.5S20 10.9 20 9.5M10 20v-5h4v5"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2.5M19 16v2.5M4 11h16"/><circle cx="8" cy="13.5" r=".8"/><circle cx="16" cy="13.5" r=".8"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><path d="M3 9h18M5 9v11M19 9v11M8 9V6h8v3"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.9 4.3 18.8 19c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.2.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.8 12.9 2.2 11.5c-1-.3-1-1 .2-1.5l18-6.9c.9-.3 1.6.2 1.5 1.2Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#menu">تخطَّ إلى القائمة</a>
+
+<!-- ═══ HEADER ═══ -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="#top" class="brand" aria-label="مطعم Elite — الرئيسية">
+      <span class="coin" aria-hidden="true">
+        <span class="coin-inner">
+          <span class="coin-face coin-front"><img src="assets/img/brand/logo.webp" alt="" width="58" height="58"></span>
+          <span class="coin-edge" style="--z:-2px"></span>
+          <span class="coin-edge" style="--z:-1px"></span>
+          <span class="coin-edge" style="--z:0px"></span>
+          <span class="coin-edge" style="--z:1px"></span>
+          <span class="coin-edge" style="--z:2px"></span>
+          <span class="coin-face coin-back"><img src="assets/img/brand/logo-pizza.webp" alt="" width="58" height="58"></span>
+        </span>
+      </span>
+      <span class="brand-text">مطعم <em>Elite</em></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
+      <a href="#top">الرئيسية</a>
+      <a href="#kitchens">مطابخنا</a>
+      <a href="#menu">القائمة</a>
+      <a href="#reviews">آراء العملاء</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+
+    <div class="header-actions">
+      <span class="open-status" id="openStatus" hidden></span>
+      <button class="icon-btn theme-toggle" type="button" id="themeToggle" aria-label="الوضع النهاري" title="نهاري / ليلي">
+        <svg class="ic i-moon"><use href="#i-moon"/></svg>
+        <svg class="ic i-sun"><use href="#i-sun"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" type="button" id="navToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav">
+        <svg class="ic"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-slides" id="heroSlides" aria-hidden="true">
+      <img class="hero-slide is-active" src="assets/img/hero/main.webp" alt="" width="1200" height="800" fetchpriority="high">
+    </div>
+    <div class="hero-shade" aria-hidden="true"></div>
+
+    <div class="container hero-content">
+      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>أشهى الأطباق بأرقى المذاقات</p>
+      <h1 id="heroTitle" class="hero-title">
+        مطعم <span class="latin">Elite</span>
+        <span class="hero-sub">الذوق الفاخر</span>
+      </h1>
+      <p class="hero-lead">طعم ومذاق فخم — المطبخ الحلبي والصحون الفرنسية بإشراف الشيف العالمية دلال الحناوي، ومعها ايليت الغربي وفرن ايليت الطازج.</p>
+
+      <div class="hero-cta">
+        <a href="#menu" class="btn btn-primary btn-lg">
+          <svg class="ic"><use href="#i-book"/></svg>
+          تصفّح القائمة
+        </a>
+        <a href="https://wa.me/963958719823" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">
+          <svg class="ic"><use href="#i-wa"/></svg>
+          اطلب عبر واتساب
+        </a>
+      </div>
+
+      <ul class="hero-facts">
+        <li><svg class="ic"><use href="#i-clock"/></svg><span dir="ltr">09:00 – 22:30</span></li>
+        <li><svg class="ic"><use href="#i-cal"/></svg>كل أيام الأسبوع والعطل</li>
+        <li><svg class="ic"><use href="#i-pin"/></svg>دمشق — الجمارك، المنطقة الحرة</li>
+      </ul>
+    </div>
+
+    <div class="hero-controls container" id="heroControls" hidden>
+      <button type="button" class="hero-caption" id="heroCaption">
+        <span class="hero-caption-k" id="heroCaptionKitchen"></span>
+        <span class="hero-caption-n" id="heroCaptionName"></span>
+        <svg class="ic"><use href="#i-chev"/></svg>
+      </button>
+      <div class="hero-dots" id="heroDots" role="group" aria-label="صور الأطباق"></div>
+      <button type="button" class="hero-pause" id="heroPause" aria-label="إيقاف عرض الصور" aria-pressed="false">
+        <svg class="ic"><use href="#i-pause"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ═══ KITCHENS ═══ -->
+  <section class="section kitchens" id="kitchens" aria-labelledby="kitchensTitle">
+    <div class="container">
+      <header class="section-head">
+        <p class="kicker">مطابخنا</p>
+        <h2 id="kitchensTitle" class="section-title">أربعة مطابخ… تحت سقف واحد</h2>
+        <p class="section-lead">اختر المطبخ الذي يناسب ذوقك وانتقل مباشرة إلى أصنافه.</p>
+      </header>
+      <div class="chef-feature reveal">
+        <img class="chef-feature-badge" src="assets/img/brand/aleppo.webp" alt="شعار مطبخ الشيف العالمية دلال الحناوي" width="150" height="150" loading="lazy">
+        <div class="chef-feature-text">
+          <p class="kicker">بإشراف</p>
+          <h3>الشيف العالمية دلال الحناوي</h3>
+          <p>مطبخان بإشرافها المباشر: <b>المطبخ الحلبي</b> بنكهة حلب الأصيلة، و<b>الصحون الفرنسية</b> للمناسبات والعزائم.</p>
+        </div>
+      </div>
+      <div class="kitchen-grid" id="kitchenGrid"><!-- rendered by app.js --></div>
+    </div>
+  </section>
+
+  <!-- ═══ MENU ═══ -->
+  <section class="section menu" id="menu" aria-labelledby="menuTitle">
+    <div class="container">
+      <header class="section-head">
+        <p class="kicker">قائمة الطعام</p>
+        <h2 id="menuTitle" class="section-title">اكتشف نكهاتنا الفريدة</h2>
+        <p class="section-lead">أصناف متنوعة مُعدّة بأجود المكونات — اضغط على أي صنف لعرض التفاصيل.</p>
+      </header>
+
+      <div class="menu-search-row">
+        <label class="search">
+          <svg class="ic"><use href="#i-search"/></svg>
+          <span class="sr-only">ابحث في القائمة</span>
+          <input type="search" id="menuSearch" maxlength="60" placeholder="ابحث عن صنف… مثل: كبة، بيتزا" autocomplete="off">
+        </label>
+      </div>
+      <div class="menu-toolbar" id="menuToolbar">
+        <div class="cat-tabs" role="tablist" aria-label="أقسام القائمة" id="catTabs"></div>
+      </div>
+
+      <div class="sub-tabs" id="subTabs" role="group" aria-label="الأقسام الفرعية"></div>
+      <p class="menu-meta" id="menuMeta" aria-live="polite"></p>
+      <div id="menuGrid" class="menu-body"></div>
+    </div>
+  </section>
+
+  <!-- ═══ REVIEWS ═══ -->
+  <section class="section reviews" id="reviews" aria-labelledby="reviewsTitle">
+    <div class="container">
+      <div class="reviews-head">
+        <header class="section-head align-start">
+          <p class="kicker">آراء العملاء</p>
+          <h2 id="reviewsTitle" class="section-title">ماذا يقول عملاؤنا؟</h2>
+          <div class="rating-summary">
+            <span class="stars" aria-hidden="true" data-stars="4"></span>
+            <strong>4.0</strong><span class="muted">/ 5 · 5 تقييمات</span>
+          </div>
+        </header>
+        <button class="btn btn-outline" type="button" id="openReview">
+          <svg class="ic"><use href="#i-star"/></svg>
+          شارك تقييمك
+        </button>
+      </div>
+      <div class="review-track" id="reviewTrack"></div>
+    </div>
+  </section>
+
+  <!-- ═══ CONTACT ═══ -->
+  <section class="section contact" id="contact" aria-labelledby="contactTitle">
+    <div class="container">
+      <header class="section-head">
+        <p class="kicker">تواصل معنا</p>
+        <h2 id="contactTitle" class="section-title">نسعد بخدمتكم</h2>
+      </header>
+      <div class="contact-grid">
+        <a class="contact-card" href="tel:+963112144480">
+          <span class="contact-ic"><svg class="ic"><use href="#i-phone"/></svg></span>
+          <span class="contact-label">الهاتف</span>
+          <span class="contact-value" dir="ltr">+963 11 214 4480</span>
+        </a>
+        <a class="contact-card" href="https://wa.me/963958719823" target="_blank" rel="noopener">
+          <span class="contact-ic wa"><svg class="ic"><use href="#i-wa"/></svg></span>
+          <span class="contact-label">واتساب</span>
+          <span class="contact-value" dir="ltr">+963 958 719 823</span>
+        </a>
+        <a class="contact-card" href="https://www.instagram.com/d2ue.elite/" target="_blank" rel="noopener">
+          <span class="contact-ic ig"><svg class="ic"><use href="#i-ig"/></svg></span>
+          <span class="contact-label">انستغرام</span>
+          <span class="contact-value" dir="ltr">@d2ue.elite</span>
+        </a>
+        <a class="contact-card" href="https://www.google.com/maps/search/?api=1&amp;query=%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%82%D8%A9+%D8%A7%D9%84%D8%AD%D8%B1%D8%A9+%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B1%D9%83+%D8%AF%D9%85%D8%B4%D9%82" target="_blank" rel="noopener">
+          <span class="contact-ic"><svg class="ic"><use href="#i-pin"/></svg></span>
+          <span class="contact-label">الموقع</span>
+          <span class="contact-value">دمشق — الجمارك، المنطقة الحرة</span>
+        </a>
+        <div class="contact-card">
+          <span class="contact-ic"><svg class="ic"><use href="#i-clock"/></svg></span>
+          <span class="contact-label">أوقات العمل</span>
+          <span class="contact-value" dir="ltr">09:00 – 22:30</span>
+          <span class="contact-note">كل أيام الأسبوع وأيام العطل</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="#top" class="brand">
+        <img src="assets/img/brand/logo.webp" alt="" width="44" height="44" loading="lazy">
+        <span class="brand-text">مطعم <em>Elite</em></span>
+      </a>
+      <p class="footer-tag">أشهى الأطباق بأرقى المذاقات</p>
+    </div>
+    <nav aria-label="روابط سريعة">
+      <h3 class="footer-h">روابط سريعة</h3>
+      <ul class="footer-links">
+        <li><a href="#top">الرئيسية</a></li>
+        <li><a href="#menu">القائمة</a></li>
+        <li><a href="#reviews">آراء العملاء</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h3 class="footer-h">معلومات التواصل</h3>
+      <ul class="footer-links">
+        <li><a href="tel:+963112144480"><svg class="ic"><use href="#i-phone"/></svg><span dir="ltr">+963 11 214 4480</span></a></li>
+        <li><a href="https://wa.me/963958719823" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span dir="ltr">+963 958 719 823</span></a></li>
+        <li><a href="https://www.instagram.com/d2ue.elite/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ig"/></svg><span dir="ltr">@d2ue.elite</span></a></li>
+        <li><span><svg class="ic"><use href="#i-pin"/></svg>دمشق — الجمارك، المنطقة الحرة</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© <span id="year">2026</span> مطعم Elite — جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+
+<!-- ═══ ITEM DIALOG ═══ -->
+<dialog class="sheet item-dialog" id="itemDialog" aria-labelledby="itemTitle">
+  <div class="item-dialog-inner" id="itemBody"></div>
+</dialog>
+
+<!-- ═══ REVIEW DIALOG ═══ -->
+<dialog class="sheet review-dialog" id="reviewDialog" aria-labelledby="reviewTitle">
+  <form class="review-form" id="reviewForm" method="dialog" novalidate>
+    <header class="dialog-head">
+      <div>
+        <h2 id="reviewTitle">شارك تقييمك</h2>
+        <p class="muted">رأيك يهمنا ويساعدنا على التطور</p>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="إغلاق"><svg class="ic"><use href="#i-x"/></svg></button>
+    </header>
+    <fieldset class="star-pick" id="starPick">
+      <legend class="field-label">كيف تقيّم تجربتك؟</legend>
+      <div class="star-row" dir="ltr">
+        <input type="radio" name="rating" id="r1" value="1"><label for="r1" aria-label="نجمة واحدة"><svg class="ic"><use href="#i-star"/></svg></label>
+        <input type="radio" name="rating" id="r2" value="2"><label for="r2" aria-label="نجمتان"><svg class="ic"><use href="#i-star"/></svg></label>
+        <input type="radio" name="rating" id="r3" value="3"><label for="r3" aria-label="3 نجوم"><svg class="ic"><use href="#i-star"/></svg></label>
+        <input type="radio" name="rating" id="r4" value="4"><label for="r4" aria-label="4 نجوم"><svg class="ic"><use href="#i-star"/></svg></label>
+        <input type="radio" name="rating" id="r5" value="5"><label for="r5" aria-label="5 نجوم"><svg class="ic"><use href="#i-star"/></svg></label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label class="field-label" for="revName">اسمك <span class="req">*</span></label>
+      <input id="revName" type="text" maxlength="40" placeholder="مثال: أحمد محمد" required>
+    </div>
+    <div class="field">
+      <label class="field-label" for="revText">تعليقك <span class="muted">(اختياري)</span></label>
+      <textarea id="revText" rows="3" maxlength="500" placeholder="شاركنا تجربتك مع الطعام والخدمة…"></textarea>
+    </div>
+    <p class="field-error" id="reviewError" role="alert" hidden></p>
+    <button class="btn btn-primary btn-block" type="submit"><svg class="ic"><use href="#i-send"/></svg>إرسال التقييم</button>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/menu-data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
