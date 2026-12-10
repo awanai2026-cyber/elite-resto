@@ -43,7 +43,8 @@
       "opens": "09:00",
       "closes": "22:30"
     }],
-    "hasMenu": "#menu"
+    "hasMenu": "#menu",
+    "sameAs": ["https://www.instagram.com/d2ue.elite/"]
   }
   </script>
 </head>
@@ -82,6 +83,7 @@
     <symbol id="i-table" viewBox="0 0 24 24"><path d="M3 9h18M5 9v11M19 9v11M8 9V6h8v3"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z"/></symbol>
     <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.9 4.3 18.8 19c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.2.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.8 12.9 2.2 11.5c-1-.3-1-1 .2-1.5l18-6.9c.9-.3 1.6.2 1.5 1.2Z"/></symbol>
   </defs>
 </svg>
@@ -119,10 +121,6 @@
       <button class="icon-btn theme-toggle" type="button" id="themeToggle" aria-label="الوضع النهاري" title="نهاري / ليلي">
         <svg class="ic i-moon"><use href="#i-moon"/></svg>
         <svg class="ic i-sun"><use href="#i-sun"/></svg>
-      </button>
-      <button class="icon-btn cart-trigger" type="button" data-open-cart aria-label="سلة الطلبات">
-        <svg class="ic"><use href="#i-bag"/></svg>
-        <span class="cart-badge" data-cart-count hidden>0</span>
       </button>
       <button class="icon-btn nav-toggle" type="button" id="navToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav">
         <svg class="ic"><use href="#i-menu"/></svg>
@@ -264,6 +262,11 @@
           <span class="contact-label">واتساب</span>
           <span class="contact-value" dir="ltr">+963 958 719 823</span>
         </a>
+        <a class="contact-card" href="https://www.instagram.com/d2ue.elite/" target="_blank" rel="noopener">
+          <span class="contact-ic ig"><svg class="ic"><use href="#i-ig"/></svg></span>
+          <span class="contact-label">انستغرام</span>
+          <span class="contact-value" dir="ltr">@d2ue.elite</span>
+        </a>
         <a class="contact-card" href="https://www.google.com/maps/search/?api=1&amp;query=%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%82%D8%A9+%D8%A7%D9%84%D8%AD%D8%B1%D8%A9+%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B1%D9%83+%D8%AF%D9%85%D8%B4%D9%82" target="_blank" rel="noopener">
           <span class="contact-ic"><svg class="ic"><use href="#i-pin"/></svg></span>
           <span class="contact-label">الموقع</span>
@@ -304,6 +307,7 @@
       <ul class="footer-links">
         <li><a href="tel:+963112144480"><svg class="ic"><use href="#i-phone"/></svg><span dir="ltr">+963 11 214 4480</span></a></li>
         <li><a href="https://wa.me/963958719823" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span dir="ltr">+963 958 719 823</span></a></li>
+        <li><a href="https://www.instagram.com/d2ue.elite/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ig"/></svg><span dir="ltr">@d2ue.elite</span></a></li>
         <li><span><svg class="ic"><use href="#i-pin"/></svg>دمشق — الجمارك، المنطقة الحرة</span></li>
       </ul>
     </div>
@@ -313,78 +317,9 @@
   </div>
 </footer>
 
-<!-- ═══ FLOATING CART (mobile) ═══ -->
-<button class="cart-fab" type="button" data-open-cart id="cartFab" hidden>
-  <svg class="ic"><use href="#i-bag"/></svg>
-  <span>عرض السلة</span>
-  <span class="fab-count" data-cart-count>0</span>
-  <span class="fab-total" data-cart-total></span>
-</button>
-
 <!-- ═══ ITEM DIALOG ═══ -->
 <dialog class="sheet item-dialog" id="itemDialog" aria-labelledby="itemTitle">
   <div class="item-dialog-inner" id="itemBody"></div>
-</dialog>
-
-<!-- ═══ CART DRAWER ═══ -->
-<dialog class="drawer" id="cartDrawer" aria-labelledby="cartTitle">
-  <div class="drawer-inner">
-    <header class="drawer-head">
-      <h2 id="cartTitle"><svg class="ic"><use href="#i-bag"/></svg> سلة الطلبات <span class="pill" data-cart-count>0</span></h2>
-      <button class="icon-btn" type="button" data-close aria-label="إغلاق السلة"><svg class="ic"><use href="#i-x"/></svg></button>
-    </header>
-
-    <div class="drawer-body">
-      <div class="cart-empty" id="cartEmpty">
-        <svg class="ic"><use href="#i-bag"/></svg>
-        <p>السلة فارغة</p>
-        <span>أضف أصنافاً من القائمة لتبدأ طلبك</span>
-        <button class="btn btn-outline" type="button" data-close data-goto-menu>تصفّح القائمة</button>
-      </div>
-      <ul class="cart-list" id="cartList"></ul>
-
-      <div class="checkout" id="checkout">
-        <fieldset class="seg" id="orderType">
-          <legend class="field-label">طريقة الطلب</legend>
-          <label><input type="radio" name="otype" value="pickup" checked><span><svg class="ic"><use href="#i-store"/></svg>استلام</span></label>
-          <label><input type="radio" name="otype" value="delivery"><span><svg class="ic"><use href="#i-car"/></svg>توصيل</span></label>
-          <label><input type="radio" name="otype" value="table"><span><svg class="ic"><use href="#i-table"/></svg>طاولة</span></label>
-        </fieldset>
-
-        <div class="field" id="fieldAddress" hidden>
-          <label class="field-label" for="address">عنوان التوصيل</label>
-          <textarea id="address" rows="2" maxlength="300" placeholder="الحي، الشارع، أقرب نقطة دالة…"></textarea>
-          <button class="btn btn-dashed" type="button" id="shareLoc"><svg class="ic"><use href="#i-locate"/></svg><span>مشاركة موقعي الحالي</span></button>
-        </div>
-
-        <div class="field-row" id="fieldTable" hidden>
-          <div class="field">
-            <label class="field-label" for="tableNo">رقم الطاولة</label>
-            <input id="tableNo" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]*" placeholder="مثال: 3">
-          </div>
-          <div class="field">
-            <label class="field-label" for="custName">الاسم (اختياري)</label>
-            <input id="custName" type="text" maxlength="40" placeholder="مثال: أحمد">
-          </div>
-        </div>
-
-        <div class="field">
-          <label class="field-label" for="orderNotes">ملاحظات الطلب</label>
-          <textarea id="orderNotes" rows="2" maxlength="300" placeholder="أضف ملاحظاتك هنا…"></textarea>
-        </div>
-        <p class="field-error" id="checkoutError" role="alert" hidden></p>
-      </div>
-    </div>
-
-    <footer class="drawer-foot" id="cartFoot">
-      <div class="total-row"><span>الإجمالي</span><strong data-cart-total>0 ل.س</strong></div>
-      <button class="btn btn-wa btn-block" type="button" id="sendWa"><svg class="ic"><use href="#i-wa"/></svg>إرسال الطلب عبر واتساب</button>
-      <div class="foot-row">
-        <button class="btn btn-tg" type="button" id="sendTg"><svg class="ic"><use href="#i-tg"/></svg>تيليغرام</button>
-        <button class="btn btn-text" type="button" id="clearCart"><svg class="ic"><use href="#i-trash"/></svg>مسح السلة</button>
-      </div>
-    </footer>
-  </div>
 </dialog>
 
 <!-- ═══ REVIEW DIALOG ═══ -->

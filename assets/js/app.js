@@ -338,7 +338,6 @@
           ${it.desc && it.desc !== it.name ? `<p class="card-desc">${esc(it.desc)}</p>` : ''}
           <div class="card-foot">
             <p class="price">${hasSizes ? `<small>يبدأ من</small>` : ''}${fmt(minPrice(it))}</p>
-            <button type="button" class="add-btn" data-add="${it.id}" aria-label="${hasSizes ? 'اختر الحجم وأضف' : 'أضف إلى السلة'}: ${esc(it.name)}">${icon('i-plus')}</button>
           </div>
         </div>
       </article>`;
@@ -469,16 +468,6 @@
     });
 
     $('#menuGrid').addEventListener('click', (e) => {
-      const add = e.target.closest('[data-add]');
-      if (add) {
-        const it = byId.get(+add.dataset.add);
-        if (it.sizes.length) { openItem(it.id); return; }
-        addToCart(it, null, 1, '');
-        add.classList.add('added');
-        add.querySelector('use').setAttribute('href', '#i-check');
-        setTimeout(() => { add.classList.remove('added'); add.querySelector('use').setAttribute('href', '#i-plus'); }, 1100);
-        return;
-      }
       const open = e.target.closest('[data-open]');
       if (open) openItem(+open.dataset.open);
     });
@@ -533,220 +522,25 @@
             ${it.extra ? `<p class="item-includes" style="margin-top:12px">${icon('i-star')} ${esc(it.extra)}</p>` : ''}
           </div>` : ''}
         ${sizes.length ? `
-          <fieldset>
-            <legend class="field-label">اختر الحجم</legend>
-            <div class="size-list">
-              ${sizes.map((s, i) => `
-                <label class="size-opt">
-                  <input type="radio" name="size" value="${s.id}" ${i === 0 ? 'checked' : ''}>
-                  <span><b>${esc(s.name)}</b><em>${fmt(s.price)}</em></span>
-                </label>`).join('')}
-            </div>
-          </fieldset>` : `<p class="price" style="font-size:1.35rem">${fmt(it.price)}</p>`}
-        <div class="field">
-          <label class="field-label" for="itemNote">ملاحظة على الصنف <span class="muted">(اختياري)</span></label>
-          <textarea id="itemNote" rows="2" maxlength="120" placeholder="مثال: بدون بصل، زيادة صوص…"></textarea>
-        </div>
-      </div>
-      <div class="item-actions">
-        <div class="qty" role="group" aria-label="الكمية">
-          <button type="button" data-q="1" aria-label="زيادة">${icon('i-plus')}</button>
-          <output id="itemQty" aria-live="polite">1</output>
-          <button type="button" data-q="-1" aria-label="إنقاص">${icon('i-minus')}</button>
-        </div>
-        <button type="button" class="btn btn-primary" id="itemAdd">${icon('i-bag')} <span>أضف<span class="hide-sm"> للسلة</span> · <span id="itemTotal"></span></span></button>
+          <div>
+            <p class="field-label">الأحجام والأسعار</p>
+            <ul class="size-list">
+              ${sizes.map((z) => `<li class="size-row"><b>${esc(z.name)}</b><em>${fmt(z.price)}</em></li>`).join('')}
+            </ul>
+          </div>` : `<p class="price item-price">${fmt(it.price)}</p>`}
       </div>`;
 
     const body = $('#itemBody');
-    let qty = 1;
-    const unit = () => {
-      const r = body.querySelector('input[name="size"]:checked');
-      return r ? it.sizes.find((s) => s.id === +r.value) : null;
-    };
-    const update = () => {
-      const s = unit();
-      $('#itemQty').textContent = qty;
-      $('#itemTotal').textContent = fmt((s ? s.price : it.price) * qty);
-    };
-    update();
-    body.onchange = (e) => { if (e.target.name === 'size') update(); };
     body.onclick = (e) => {
-      const q = e.target.closest('[data-q]');
-      if (q) { qty = Math.max(1, Math.min(99, qty + +q.dataset.q)); update(); }
       const n = e.target.closest('[data-nav]');
       if (n && hasNav) openItem(list[(pos + +n.dataset.nav + list.length) % list.length].id);
-      if (e.target.closest('#itemAdd')) {
-        addToCart(it, unit(), qty, cleanText($('#itemNote').value, 120));
-        closeDialog($('#itemDialog'));
-      }
     };
     body.scrollTop = 0;
     openDialog($('#itemDialog'));
   }
 
-  /* ─── cart ─── */
-  // The saved cart lives in the visitor's browser and can be edited by hand, so rebuild every
-  // line from the real menu: name and price always come from menu-data, never from storage.
-  const cleanText = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
-  function sanitizeCart(raw) {
-    if (!Array.isArray(raw)) return [];
-    return raw.slice(0, 50).map((c) => {
-      const it = c && byId.get(+c.id);
-      if (!it) return null;
-      const size = it.sizes.find((z) => z.name === c.size) || null;
-      if (it.sizes.length && !size) return null;
-      const note = cleanText(c.note, 120);
-      const qty = Math.max(1, Math.min(99, parseInt(c.qty, 10) || 1));
-      return { key: `${it.id}|${size ? size.id : ''}|${note}`, id: it.id, name: it.name, size: size ? size.name : '', price: size ? size.price : it.price, qty, note };
-    }).filter(Boolean);
-  }
-  let cart = sanitizeCart(store.get('elite-cart', []));
-  store.set('elite-cart', cart); // persist the cleaned cart straight away
-
-  function saveCart() { store.set('elite-cart', cart); renderCart(); }
-
-  function addToCart(it, size, qty, note) {
-    const key = `${it.id}|${size ? size.id : ''}|${note}`;
-    const ex = cart.find((c) => c.key === key);
-    if (ex) ex.qty += qty;
-    else cart.push({ key, id: it.id, name: it.name, size: size ? size.name : '', price: size ? size.price : it.price, qty, note });
-    saveCart();
-    $$('.cart-badge').forEach((b) => { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); });
-    toast(`تمت إضافة «${it.name}» إلى السلة`);
-  }
-
-  const cartTotal = () => cart.reduce((a, c) => a + c.price * c.qty, 0);
-  const cartCount = () => cart.reduce((a, c) => a + c.qty, 0);
-
-  function renderCart() {
-    const count = cartCount();
-    $$('[data-cart-count]').forEach((el) => { el.textContent = count; });
-    $$('[data-cart-total]').forEach((el) => { el.textContent = fmt(cartTotal()); });
-    $('.cart-badge').hidden = count === 0;
-    $('#cartFab').hidden = count === 0;
-    document.body.classList.toggle('has-fab', count > 0);
-    $('#cartEmpty').hidden = count > 0;
-    $('#checkout').hidden = count === 0;
-    $('#cartFoot').hidden = count === 0;
-
-    $('#cartList').innerHTML = cart.map((c, i) => {
-      const it = byId.get(c.id);
-      return `
-        <li class="cart-item">
-          <div class="cart-thumb">${media(it, { thumb: true })}</div>
-          <div class="cart-info">
-            <b>${esc(c.name)}</b>
-            ${c.size ? `<small>${esc(c.size)}</small>` : ''}
-            ${c.note ? `<small>ملاحظة: ${esc(c.note)}</small>` : ''}
-            <span class="price">${fmt(c.price * c.qty)}</span>
-          </div>
-          <div class="cart-ctrl">
-            <div class="qty" role="group" aria-label="كمية ${esc(c.name)}">
-              <button type="button" data-cq="${i}" data-d="1" aria-label="زيادة">${icon('i-plus')}</button>
-              <output>${c.qty}</output>
-              <button type="button" data-cq="${i}" data-d="-1" aria-label="إنقاص">${icon('i-minus')}</button>
-            </div>
-            <button type="button" class="cart-remove" data-rm="${i}">${icon('i-trash')} حذف</button>
-          </div>
-        </li>`;
-    }).join('');
-  }
-
-  function orderType() { return $('input[name="otype"]:checked').value; }
-
-  function buildMessage() {
-    const lines = [CONFIG.orderGreeting, ''];
-    cart.forEach((c, i) => {
-      lines.push(`${i + 1}. ${c.name}${c.size ? ` (${c.size})` : ''} × ${c.qty} = ${fmt(c.price * c.qty)}`);
-      if (c.note) lines.push(`   📝 ${c.note}`);
-    });
-    lines.push('', `✅ الإجمالي: ${fmt(cartTotal())}`, '');
-    const t = orderType();
-    if (t === 'delivery') {
-      lines.push('🚗 *نوع الطلب: توصيل*');
-      const a = $('#address').value.trim();
-      if (a) lines.push(`📍 العنوان: ${a}`);
-    } else if (t === 'table') {
-      lines.push(`🍽️ *نوع الطلب: طاولة رقم ${$('#tableNo').value.trim()}*`);
-      const n = $('#custName').value.trim();
-      if (n) lines.push(`👤 الاسم: ${n}`);
-    } else {
-      lines.push('🛍️ *نوع الطلب: استلام ذاتي*');
-    }
-    const notes = $('#orderNotes').value.trim();
-    if (notes) lines.push('', `📝 ملاحظات: ${notes}`);
-    return lines.join('\n');
-  }
-
-  function validateCheckout() {
-    const err = $('#checkoutError');
-    const t = orderType();
-    let msg = '';
-    if (t === 'delivery' && !$('#address').value.trim()) msg = 'يرجى إدخال عنوان التوصيل أو مشاركة موقعك.';
-    if (t === 'table' && !$('#tableNo').value.trim()) msg = 'يرجى إدخال رقم الطاولة.';
-    err.textContent = msg;
-    err.hidden = !msg;
-    if (msg) (t === 'delivery' ? $('#address') : $('#tableNo')).focus();
-    return !msg;
-  }
-
-  function send(channel) {
-    if (!cart.length || !validateCheckout()) return;
-    const text = encodeURIComponent(buildMessage());
-    const url = channel === 'wa'
-      ? `https://wa.me/${CONFIG.whatsapp}?text=${text}`
-      : `https://t.me/+${CONFIG.telegram}?text=${text}`;
-    window.open(url, '_blank', 'noopener');
-    cart = [];
-    $('#orderNotes').value = '';
-    saveCart();
-    closeDialog($('#cartDrawer'));
-    toast('تم تجهيز طلبك — أكمل الإرسال في التطبيق');
-  }
-
-  function initCart() {
-    renderCart();
-    $$('[data-open-cart]').forEach((b) => b.addEventListener('click', () => openDialog($('#cartDrawer'))));
-
-    $('#cartList').addEventListener('click', (e) => {
-      const q = e.target.closest('[data-cq]');
-      if (q) {
-        const c = cart[+q.dataset.cq];
-        c.qty = Math.max(1, Math.min(99, c.qty + +q.dataset.d));
-        saveCart();
-      }
-      const rm = e.target.closest('[data-rm]');
-      if (rm) { cart.splice(+rm.dataset.rm, 1); saveCart(); }
-    });
-
-    $('#orderType').addEventListener('change', () => {
-      const t = orderType();
-      $('#fieldAddress').hidden = t !== 'delivery';
-      $('#fieldTable').hidden = t !== 'table';
-      $('#checkoutError').hidden = true;
-    });
-
-    $('#shareLoc').addEventListener('click', () => {
-      const label = $('#shareLoc span');
-      if (!navigator.geolocation) { toast('المتصفح لا يدعم تحديد الموقع'); return; }
-      label.textContent = 'جارٍ تحديد موقعك…';
-      navigator.geolocation.getCurrentPosition((pos) => {
-        const link = `https://maps.google.com/?q=${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`;
-        const a = $('#address');
-        a.value = (a.value ? a.value + '\n' : '') + link;
-        label.textContent = 'تمت إضافة موقعك';
-        setTimeout(() => { label.textContent = 'مشاركة موقعي الحالي'; }, 2500);
-      }, () => {
-        label.textContent = 'مشاركة موقعي الحالي';
-        toast('تعذّر تحديد موقعك، يرجى إدخاله يدوياً');
-      }, { enableHighAccuracy: true, timeout: 10000 });
-    });
-
-    $('#sendWa').addEventListener('click', () => send('wa'));
-    $('#sendTg').addEventListener('click', () => send('tg'));
-    $('#clearCart').addEventListener('click', () => { cart = []; saveCart(); });
-    $('[data-goto-menu]').addEventListener('click', () => setTimeout(() => $('#menu').scrollIntoView(), 50));
-  }
+  // The site is a browse-only menu now (no online ordering): clear any cart left from older versions.
+  try { localStorage.removeItem('elite-cart'); } catch { /* ignore */ }
 
   /* ─── reviews ─── */
   const starsHTML = (n) => Array.from({ length: 5 }, (_, i) => icon('i-star', i < n ? '' : 'off')).join('');
@@ -802,7 +596,6 @@
   renderKitchens();
   initMenu();
   initDialogs();
-  initCart();
   initReviews();
   initReveal();
 })();
