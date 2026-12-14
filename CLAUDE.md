@@ -1,7 +1,7 @@
 # مطعم Elite — ملاحظات للعمل على المشروع
 
 موقع ستاتيكي (HTML + CSS + JS بدون سيرفر وبدون قاعدة بيانات)، منشور على GitHub Pages:
-https://awanai2026-cyber.github.io/elite-resto/
+https://elite-resto.com (الدومين، عبر ملف `CNAME`) — والرابط القديم https://awanai2026-cyber.github.io/elite-resto/ يحوّل له تلقائياً
 
 - الأصناف والأسعار: `assets/js/menu-data.js`
 - الإعدادات (أرقام التواصل، المطابخ، صور الواجهة): `CONFIG` أول `assets/js/app.js`
