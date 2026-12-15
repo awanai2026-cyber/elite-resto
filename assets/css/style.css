@@ -73,6 +73,7 @@
   --wa-text: #5fd791;
   --tg-text: #8fd3f5;
   --ig-text: #f58fc0;
+  --fb-text: #6ea8ff;
   --footer-bg: #090807;
   --footer-muted: #8a7f75;
   --surface-blur: rgba(24, 20, 18, .96);
@@ -113,6 +114,7 @@
   --wa-text: #178a45;
   --tg-text: #1d78a8;
   --ig-text: #c1356f;
+  --fb-text: #1565d8;
   --footer-bg: #f1ebe2;
   --footer-muted: #6f6357;
   --surface-blur: rgba(255, 255, 255, .96);
@@ -151,6 +153,7 @@
   --wa-text: #178a45;
   --tg-text: #1d78a8;
   --ig-text: #c1356f;
+  --fb-text: #1565d8;
   --footer-bg: #f1ebe2;
   --footer-muted: #6f6357;
   --surface-blur: rgba(255, 255, 255, .96);
@@ -621,7 +624,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .contact { background: var(--bg-2); }
 .contact-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
 @media (min-width: 560px) { .contact-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1000px) { .contact-grid { grid-template-columns: repeat(5, 1fr); gap: 16px; } }
+@media (min-width: 1000px) { .contact-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
 @media (max-width: 999px) { .contact-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .contact-card {
   display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
@@ -639,6 +642,10 @@ a.contact-card:hover { transform: translateY(-3px); border-color: rgba(217, 173,
 .contact-ic .ic { width: 24px; height: 24px; }
 .contact-ic.wa { background: rgba(31, 168, 85, .14); color: var(--wa-text); }
 .contact-ic.ig { background: linear-gradient(135deg, rgba(254, 218, 117, .18), rgba(214, 41, 118, .18), rgba(79, 91, 213, .18)); color: var(--ig-text); }
+.contact-ic.fb { background: rgba(24, 119, 242, .14); color: var(--fb-text); }
+.fb-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.fb-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); font-weight: 700; font-size: var(--fs-sm); transition: border-color .2s, color .2s; }
+.fb-links a:hover { border-color: rgba(24, 119, 242, .5); color: var(--fb-text); }
 .contact-label { color: var(--muted); font-size: var(--fs-xs); font-weight: 600; }
 .contact-value { font-weight: 700; }
 .contact-note { color: var(--muted); font-size: var(--fs-xs); }
